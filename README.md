@@ -114,4 +114,4 @@ The build checks the file and says what to fix. Sizes, occasions, item types and
 - `api/` and `lib/` are the owner's calendar
 - `vendor/agentify-website/` is the official runtime and build tools, unchanged (Apache 2.0)
 
-Fonts are Shrikhand and Albert Sans, under the Open Font License. Their licences are in `src/fonts/`.
+The font is Archivo, under the Open Font License. Its licence is in `src/fonts/`.

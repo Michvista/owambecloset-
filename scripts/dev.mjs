@@ -36,6 +36,7 @@ export async function serve(id, { calendarDown = () => false } = {}) {
   };
   const calendar = new Calendar({ closet: { ...closet, id }, store, passphrase: LOCAL_PASSPHRASE });
   const server = http.createServer(async (request, response) => {
+    if (!URL.canParse(request.url, origin)) return void response.writeHead(400).end();
     const { pathname } = new URL(request.url, origin);
     if (pathname === "/api/calendar") {
       const chunks = [];

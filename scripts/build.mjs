@@ -6,8 +6,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { LEND_RULES, OCCASIONS, STANDS, TYPES } from "../src/js/closet.js";
-import { isDate } from "../src/js/dates.js";
+import { STANDS, itemProblems } from "../src/js/closet.js";
 import { SKINS, svg, wearing } from "./draw/figures.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -52,17 +51,9 @@ export function closetProblems(closet) {
   }
   for (const item of closet.items) {
     const at = `Item "${item.id}"`;
-    if (!/^[a-z0-9-]+$/.test(item.id || "")) problems.push(`${at}: use small letters, numbers and dashes in the id.`);
     if (ids.has(item.id)) problems.push(`${at}: two items have this id.`);
     ids.add(item.id);
-    for (const word of ["name", "measurements", "fabric", "care"]) if (!item[word]) problems.push(`${at}: "${word}" is missing.`);
-    if (item.name?.length > 80) problems.push(`${at}: the name is longer than 80 letters.`);
-    if (!TYPES.includes(item.type)) problems.push(`${at}: "type" must be one of ${TYPES.join(", ")}.`);
-    if (!Object.hasOwn(LEND_RULES, item.lend)) problems.push(`${at}: "lend" must be anyone or ask.`);
-    if (!item.colours?.length || !item.fits?.length) problems.push(`${at}: add at least one colour and one size.`);
-    for (const occasion of item.occasions || []) if (!OCCASIONS.includes(occasion)) problems.push(`${at}: "${occasion}" is not an occasion.`);
-    for (const out of item.out || []) if (!isDate(out.from) || !isDate(out.to) || out.from > out.to) problems.push(`${at}: check its "out" dates.`);
-    if (!item.photo) problems.push(`${at}: add a photo.`);
+    for (const [, problem] of itemProblems(item)) problems.push(`${at}: ${problem}`);
   }
   return problems;
 }
@@ -135,12 +126,12 @@ export async function build({ id, mode, out }) {
 
   const names = friends.map((friend) => friend.name).join(" or ");
   const page = {
-    name: escapeHtml(closet.name), owner: escapeHtml(closet.owner), welcome: escapeHtml(closet.welcome), friends: escapeHtml(names), bothFriends: escapeHtml(friends.map((friend) => friend.name).join(" and ")), wall, network, source: SOURCE,
+    id, name: escapeHtml(closet.name), owner: escapeHtml(closet.owner), welcome: escapeHtml(closet.welcome), friends: escapeHtml(names), bothFriends: escapeHtml(friends.map((friend) => friend.name).join(" and ")), wall, network, source: SOURCE,
     lineup: await lineup(closet, items, out),
     doors: friends.map((friend, at) => `<a class="door" href="${friend.origin}/" style="--wall: ${friend.theme.wall}"><span class="peek">${peeks[at].join("")}</span><strong>${escapeHtml(friend.name)}</strong><span>${escapeHtml(friend.area)}</span></a>`).join("\n    "),
     sampleNote: closet.sample ? `<p class="sample">Sample closet. ${escapeHtml(closet.owner)} and these clothes are made up, and the pictures are drawings.</p>` : "",
   };
-  for (const file of ["index.html", "owner.html"]) await writeFile(path.join(out, file), fill(await readFile(path.join(ROOT, "src", file), "utf8"), page));
+  for (const file of ["index.html", "owner.html", "add.html"]) await writeFile(path.join(out, file), fill(await readFile(path.join(ROOT, "src", file), "utf8"), page));
 
   const hocon = fill(await readFile(path.join(ROOT, "src/network.hocon"), "utf8"), {
     name: closet.name,

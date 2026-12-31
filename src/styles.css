@@ -160,6 +160,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .asked { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .asked .words { padding: clamp(22px, 4vw, 56px) var(--gutter); }
 .owner > section:last-child { padding: 44px var(--gutter) 64px; }
+/* The owner's form for a new piece. */
+#piece { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(24px, 5vw, 80px); padding: 40px var(--gutter) 60px; align-items: start; }
+#piece fieldset { border: 0; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 4px 20px; } #piece legend { font-weight: 700; margin-bottom: 5px; padding: 0; }
+#piece fieldset label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; } #piece fieldset input { width: 20px; height: 20px; accent-color: var(--accent); }
+#photo-field .wall { height: auto; aspect-ratio: 3 / 4; margin-bottom: 16px; }
+#ready ol { display: grid; gap: 18px; padding-left: 26px; margin: 22px 0; max-width: 70ch; } #ready a:not(.button) { color: inherit; } #ready textarea { font: .9375rem/1.5 ui-monospace, monospace; color: var(--ink); background: #fff; }
 .loans { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
 .loans li { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 2px 18px; padding-right: 16px; background: var(--tint); }
 .loans img { grid-row: span 2; width: 108px; height: 144px; object-fit: cover; background: var(--wall); }
@@ -273,7 +279,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--ink) 78%, transparent); 
   dialog.item { grid-template-columns: minmax(0, 1fr); overflow: auto; }
   dialog.item > div:last-child { max-height: none; overflow: visible; }
   dialog.item .wall { height: 42dvh; }
-  .asked { grid-template-columns: minmax(0, 1fr); }
+  .asked, #piece { grid-template-columns: minmax(0, 1fr); }
   .asked .wall { height: 340px; }
   .window .asked { grid-template-columns: 112px minmax(0, 1fr); }
   .window .asked .wall { height: auto; }

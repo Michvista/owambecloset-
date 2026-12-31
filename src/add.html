@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Add to {{name}}</title>
+<meta name="theme-color" content="{{wall}}">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+<script type="module" src="js/add.js"></script>
+</head>
+<body>
+<header class="top small">
+  {{sampleNote}}
+  <h1>Add to {{name}}</h1>
+  <p>This page writes the lines for your closet file and gets the photo ready. Nothing leaves this device. <a href="owner.html">Back to requests</a></p>
+</header>
+<main class="adding">
+  <form id="piece" novalidate>
+    <div id="photo-field"></div>
+    <div id="words"></div>
+  </form>
+  <section id="ready" class="answer" data-files="{{source}}/upload/main/closets/{{id}}/img" data-closet="{{source}}/edit/main/closets/{{id}}/closet.json" data-folder="closets/{{id}}" hidden></section>
+</main>
+</body>
+</html>

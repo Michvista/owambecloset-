@@ -14,6 +14,23 @@ export const LEND_RULES = {
 export const MAX_DAYS = 14;
 const FURTHEST = 180;
 
+/** What is wrong with one item, in words its owner can act on. The build and the owner's form both use it. */
+export function itemProblems(item) {
+  const problems = [];
+  if (!/^[a-z0-9-]+$/.test(item.id || "")) problems.push(["name", "use small letters, numbers and dashes in the id."]);
+  if (!item.name) problems.push(["name", "add a name."]);
+  if (item.name?.length > 80) problems.push(["name", "the name is longer than 80 letters."]);
+  if (!TYPES.includes(item.type)) problems.push(["type", `"type" must be one of ${TYPES.join(", ")}.`]);
+  if (!item.colours?.length) problems.push(["colours", "add at least one colour."]);
+  if (!item.fits?.length) problems.push(["fits", "add at least one size."]);
+  for (const word of ["measurements", "fabric", "care"]) if (!item[word]) problems.push([word, `"${word}" is missing.`]);
+  if (!Object.hasOwn(LEND_RULES, item.lend)) problems.push(["lend", "\"lend\" must be anyone or ask."]);
+  for (const occasion of item.occasions || []) if (!OCCASIONS.includes(occasion)) problems.push(["occasions", `"${occasion}" is not an occasion.`]);
+  for (const out of item.out || []) if (!isDate(out.from) || !isDate(out.to) || out.from > out.to) problems.push(["out", "check its \"out\" dates."]);
+  if (!item.photo) problems.push(["photo", "add a photo."]);
+  return problems;
+}
+
 export const cleanSize = (size) => String(size).toLowerCase().replace(/\b(uk|size)\b/g, "").trim();
 
 export class Closet {

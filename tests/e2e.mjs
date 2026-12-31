@@ -3,6 +3,7 @@
 //   SHOTS=folder npm run e2e    also saves screenshots
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { closetProblems } from "../scripts/build.mjs";
 import { LOCAL_PASSPHRASE, serve } from "../scripts/dev.mjs";
 import { addDays, today, weekday } from "../src/js/dates.js";
 import { ScriptedModel } from "./scripted-model.mjs";
@@ -144,6 +145,25 @@ try {
   await owner.locator("#loans li", { hasText: "Emerald sequin gown" }).waitFor();
   await shot(owner, "owner-yes", { fullPage: true });
   step("the owner said yes on another device, with their passphrase");
+
+  const adding = await ownerContext.newPage();
+  await adding.goto(`${bisi.origin}/add.html`);
+  await adding.getByRole("button", { name: "Get it ready" }).click();
+  await adding.getByText("Choose what kind of thing it is.").waitFor();
+  await adding.setInputFiles("#photo", { name: "IMG_1.png", mimeType: "image/png", buffer: await adding.screenshot() });
+  await adding.getByAltText("Your photo").waitFor();
+  for (const [name, value] of Object.entries({ name: "Emerald sequin gown", colours: "Emerald, gold", fits: "10, 12", measurements: "Bust 92cm", fabric: "Sequin", care: "Dry clean" })) await adding.fill(`#${name}`, value);
+  await adding.selectOption("#type", "gown");
+  await adding.getByRole("button", { name: "Get it ready" }).click();
+  await adding.getByRole("heading", { name: "Emerald sequin gown is ready" }).waitFor();
+  const made = JSON.parse((await adding.inputValue("#lines")).replace(/,$/, ""));
+  assert.deepEqual(closetProblems({ name: "x", owner: "x", area: "x", welcome: "x", items: [made] }), [], "the build takes what the form writes");
+  assert.equal(made.id, "emerald-sequin-gown-2", "a name the closet has already gets a new id");
+  const [saved] = await Promise.all([adding.waitForEvent("download"), adding.getByRole("link", { name: "Save the photo" }).click()]);
+  assert.equal(saved.suggestedFilename(), "emerald-sequin-gown-2.jpg");
+  assert.ok(await adding.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the form fits a phone");
+  await shot(adding, "owner-add", { fullPage: true });
+  step("the owner got a new piece ready, and the build accepts it");
 
   assert.equal(new URL(answer).origin, ada.origin);
   const answered = await context.newPage();

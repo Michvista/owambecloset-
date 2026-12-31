@@ -97,8 +97,9 @@ A closet also runs on any static host. Build it with
 
 1. Copy a folder in `closets/` and edit its `closet.json`. Set `sample` to `false` once the clothes
    are real.
-2. For a photo, put the file in that folder and replace the sample's `photo`, `photoAlt` and `look` with
-   `"photo": "gown.jpg", "photoAlt": "Green sequin gown on a hanger"`.
+2. To add a piece, open `add.html` on your closet, choose a photo and fill in the form. It makes the photo smaller,
+   takes out where it was taken, checks everything, and gives you the lines to paste. Nothing leaves your device.
+   By hand, put the photo in `img/` and leave out `look`, which only the drawn samples have.
 3. List your friends' closet folders in `friends`, and have them list yours. Both sides must agree.
 4. Add its address to `closets/origins.json`.
 

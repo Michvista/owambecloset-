@@ -1,0 +1,306 @@
+{
+  "name": "Ada’s closet",
+  "owner": "Ada",
+  "area": "Yaba",
+  "welcome": "Ten things Ada will lend, and a way to ask two friends for theirs.",
+  "sample": true,
+  "friends": [
+    "bisi",
+    "zainab"
+  ],
+  "theme": {
+    "wall": "#e3dcf5",
+    "ink": "#2b1450",
+    "accent": "#5a2ca0",
+    "rod": "#b08a3c"
+  },
+  "items": [
+    {
+      "id": "burgundy-velvet-gown",
+      "name": "Burgundy velvet gown",
+      "type": "gown",
+      "colours": [
+        "burgundy"
+      ],
+      "fits": [
+        "10",
+        "12"
+      ],
+      "measurements": "Bust 92cm, waist 76cm, length 150cm",
+      "fabric": "Stretch velvet",
+      "care": "Dry clean only",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "white wedding",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#7a1531",
+        "pattern": "plain",
+        "trim": "#d9b45b"
+      },
+      "out": []
+    },
+    {
+      "id": "lilac-lace-iro-buba",
+      "name": "Lilac lace iro and buba",
+      "type": "iro and buba",
+      "colours": [
+        "lilac",
+        "silver"
+      ],
+      "fits": [
+        "12",
+        "14",
+        "16"
+      ],
+      "measurements": "Bust 104cm, wrapper ties to fit",
+      "fabric": "Cord lace",
+      "care": "Hand wash cold, dry flat",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "church"
+      ],
+      "drawing": {
+        "cloth": "#a98bd6",
+        "pattern": "lace",
+        "trim": "#dfe3ea"
+      },
+      "out": [
+        {
+          "from": "2027-01-08",
+          "to": "2027-01-11"
+        }
+      ]
+    },
+    {
+      "id": "coral-aso-oke-gele",
+      "name": "Coral aso oke gele",
+      "type": "gele",
+      "colours": [
+        "coral",
+        "gold"
+      ],
+      "fits": [
+        "one size"
+      ],
+      "measurements": "180cm by 90cm",
+      "fabric": "Aso oke",
+      "care": "Roll it, never fold it",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "church"
+      ],
+      "drawing": {
+        "cloth": "#f0705a",
+        "pattern": "stripe",
+        "trim": "#e2b64a"
+      },
+      "out": []
+    },
+    {
+      "id": "black-sequin-gown",
+      "name": "Black sequin gown",
+      "type": "gown",
+      "colours": [
+        "black"
+      ],
+      "fits": [
+        "8",
+        "10"
+      ],
+      "measurements": "Bust 86cm, waist 70cm, length 148cm",
+      "fabric": "Sequin on net",
+      "care": "Spot clean, store flat",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "birthday",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#1f1b26",
+        "pattern": "sequin",
+        "trim": "#8c8598"
+      },
+      "out": []
+    },
+    {
+      "id": "gold-clutch",
+      "name": "Gold clutch",
+      "type": "bag",
+      "colours": [
+        "gold"
+      ],
+      "fits": [
+        "one size"
+      ],
+      "measurements": "24cm by 14cm",
+      "fabric": "Metallic leather",
+      "care": "Wipe with a dry cloth",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "white wedding",
+        "birthday",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#d2a63f",
+        "pattern": "plain",
+        "trim": "#8a6a1c"
+      },
+      "out": []
+    },
+    {
+      "id": "adire-bubu",
+      "name": "Indigo adire bubu",
+      "type": "bubu",
+      "colours": [
+        "indigo",
+        "white"
+      ],
+      "fits": [
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "measurements": "Bust 120cm, length 145cm",
+      "fabric": "Cotton adire",
+      "care": "Wash alone, the dye runs",
+      "lend": "anyone",
+      "occasions": [
+        "birthday",
+        "church",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#2b3f8f",
+        "pattern": "adire",
+        "trim": "#e9ecfa"
+      },
+      "out": []
+    },
+    {
+      "id": "wine-coral-beads",
+      "name": "Wine coral beads",
+      "type": "beads",
+      "colours": [
+        "wine",
+        "red"
+      ],
+      "fits": [
+        "one size"
+      ],
+      "measurements": "Necklace 46cm, two bracelets",
+      "fabric": "Coral beads",
+      "care": "Keep away from perfume",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "traditional wedding"
+      ],
+      "drawing": {
+        "cloth": "#a3262f",
+        "pattern": "plain",
+        "trim": "#d9b45b"
+      },
+      "out": []
+    },
+    {
+      "id": "fuchsia-ankara-set",
+      "name": "Fuchsia ankara skirt and blouse",
+      "type": "skirt and blouse",
+      "colours": [
+        "fuchsia",
+        "orange"
+      ],
+      "fits": [
+        "10",
+        "12"
+      ],
+      "measurements": "Bust 94cm, waist 78cm, hip 104cm",
+      "fabric": "Ankara cotton",
+      "care": "Machine wash cold",
+      "lend": "anyone",
+      "occasions": [
+        "birthday",
+        "church",
+        "white wedding"
+      ],
+      "drawing": {
+        "cloth": "#d0217f",
+        "pattern": "ankara",
+        "trim": "#f7a531"
+      },
+      "out": []
+    },
+    {
+      "id": "silver-block-heels",
+      "name": "Silver block heels",
+      "type": "shoes",
+      "colours": [
+        "silver"
+      ],
+      "fits": [
+        "UK 6",
+        "EU 39"
+      ],
+      "measurements": "Heel 8cm",
+      "fabric": "Metallic faux leather",
+      "care": "Wear with heel pads",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "white wedding",
+        "birthday",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#b9bec9",
+        "pattern": "plain",
+        "trim": "#7d8494"
+      },
+      "out": []
+    },
+    {
+      "id": "champagne-wrap-gown",
+      "name": "Champagne satin wrap gown",
+      "type": "gown",
+      "colours": [
+        "champagne"
+      ],
+      "fits": [
+        "12",
+        "14"
+      ],
+      "measurements": "Bust 100cm, ties at waist, length 146cm",
+      "fabric": "Satin",
+      "care": "Steam only",
+      "lend": "ask",
+      "occasions": [
+        "white wedding",
+        "dinner",
+        "birthday"
+      ],
+      "drawing": {
+        "cloth": "#e3c79a",
+        "pattern": "plain",
+        "trim": "#b98d4c"
+      },
+      "out": [
+        {
+          "from": "2027-01-22",
+          "to": "2027-01-25"
+        }
+      ]
+    }
+  ]
+}

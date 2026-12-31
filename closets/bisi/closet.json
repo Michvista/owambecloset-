@@ -1,0 +1,271 @@
+{
+  "name": "Bisi’s closet",
+  "owner": "Bisi",
+  "area": "Ikeja",
+  "welcome": "Bisi’s owambe rail. Bring it back clean and she’ll lend you the next one.",
+  "sample": true,
+  "friends": [
+    "ada",
+    "zainab"
+  ],
+  "theme": {
+    "wall": "#cfe8dc",
+    "ink": "#0f3328",
+    "accent": "#0b6349",
+    "rod": "#8d5a34"
+  },
+  "items": [
+    {
+      "id": "emerald-sequin-gown",
+      "name": "Emerald sequin gown",
+      "type": "gown",
+      "colours": [
+        "emerald green"
+      ],
+      "fits": [
+        "12",
+        "14"
+      ],
+      "measurements": "Bust 98cm, waist 82cm, length 152cm",
+      "fabric": "Sequin on stretch net",
+      "care": "Spot clean, store flat",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "white wedding",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#0b7a4f",
+        "pattern": "sequin",
+        "trim": "#7fe0b6"
+      },
+      "out": []
+    },
+    {
+      "id": "teal-aso-oke-set",
+      "name": "Teal aso oke iro and buba",
+      "type": "iro and buba",
+      "colours": [
+        "teal",
+        "gold"
+      ],
+      "fits": [
+        "14",
+        "16",
+        "18"
+      ],
+      "measurements": "Bust 112cm, wrapper ties to fit",
+      "fabric": "Aso oke",
+      "care": "Dry clean only",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "traditional wedding"
+      ],
+      "drawing": {
+        "cloth": "#0f7f86",
+        "pattern": "stripe",
+        "trim": "#d8b04a"
+      },
+      "out": [
+        {
+          "from": "2027-01-15",
+          "to": "2027-01-18"
+        }
+      ]
+    },
+    {
+      "id": "gold-gele",
+      "name": "Gold gele",
+      "type": "gele",
+      "colours": [
+        "gold"
+      ],
+      "fits": [
+        "one size"
+      ],
+      "measurements": "200cm by 90cm",
+      "fabric": "Sego headtie",
+      "care": "Roll it, never fold it",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "church"
+      ],
+      "drawing": {
+        "cloth": "#d9ab3c",
+        "pattern": "stripe",
+        "trim": "#f3dc96"
+      },
+      "out": []
+    },
+    {
+      "id": "olive-ankara-set",
+      "name": "Olive ankara skirt and blouse",
+      "type": "skirt and blouse",
+      "colours": [
+        "olive green",
+        "yellow"
+      ],
+      "fits": [
+        "10",
+        "12"
+      ],
+      "measurements": "Bust 92cm, waist 76cm, hip 102cm",
+      "fabric": "Ankara cotton",
+      "care": "Machine wash cold",
+      "lend": "anyone",
+      "occasions": [
+        "church",
+        "birthday"
+      ],
+      "drawing": {
+        "cloth": "#6d7a2b",
+        "pattern": "ankara",
+        "trim": "#f0c93f"
+      },
+      "out": []
+    },
+    {
+      "id": "white-agbada",
+      "name": "White agbada, three pieces",
+      "type": "agbada",
+      "colours": [
+        "white"
+      ],
+      "fits": [
+        "L",
+        "XL"
+      ],
+      "measurements": "Chest 122cm, trouser waist 96cm",
+      "fabric": "Brocade",
+      "care": "Dry clean and starch",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "white wedding",
+        "mosque"
+      ],
+      "drawing": {
+        "cloth": "#f4f2ea",
+        "pattern": "plain",
+        "trim": "#b8b19c"
+      },
+      "out": []
+    },
+    {
+      "id": "maroon-fila",
+      "name": "Maroon velvet fila",
+      "type": "fila",
+      "colours": [
+        "maroon"
+      ],
+      "fits": [
+        "M",
+        "L"
+      ],
+      "measurements": "Head 58 to 60cm",
+      "fabric": "Velvet",
+      "care": "Brush, do not wash",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "traditional wedding"
+      ],
+      "drawing": {
+        "cloth": "#6d1a2c",
+        "pattern": "plain",
+        "trim": "#c79a4a"
+      },
+      "out": []
+    },
+    {
+      "id": "peach-lace-gown",
+      "name": "Peach lace gown",
+      "type": "gown",
+      "colours": [
+        "peach"
+      ],
+      "fits": [
+        "8",
+        "10"
+      ],
+      "measurements": "Bust 88cm, waist 72cm, length 140cm",
+      "fabric": "French lace",
+      "care": "Dry clean only",
+      "lend": "ask",
+      "occasions": [
+        "white wedding",
+        "church",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#f5a98a",
+        "pattern": "lace",
+        "trim": "#fbd8c8"
+      },
+      "out": []
+    },
+    {
+      "id": "green-beaded-clutch",
+      "name": "Green beaded clutch",
+      "type": "bag",
+      "colours": [
+        "emerald green",
+        "gold"
+      ],
+      "fits": [
+        "one size"
+      ],
+      "measurements": "22cm by 13cm",
+      "fabric": "Glass beads on satin",
+      "care": "Keep in its dust bag",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "white wedding",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#12805a",
+        "pattern": "sequin",
+        "trim": "#d8b04a"
+      },
+      "out": []
+    },
+    {
+      "id": "royal-blue-bubu",
+      "name": "Royal blue silk bubu",
+      "type": "bubu",
+      "colours": [
+        "royal blue"
+      ],
+      "fits": [
+        "14",
+        "16",
+        "18",
+        "20"
+      ],
+      "measurements": "Bust 130cm, length 148cm",
+      "fabric": "Silk blend",
+      "care": "Hand wash cold",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "birthday",
+        "church",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#2447b8",
+        "pattern": "plain",
+        "trim": "#e3c25d"
+      },
+      "out": []
+    }
+  ]
+}

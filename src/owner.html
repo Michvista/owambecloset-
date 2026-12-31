@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Requests for {{name}}</title>
+<meta name="theme-color" content="{{wall}}">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+<script type="module" src="js/owner.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>{{name}}</h1>
+  <p>For {{owner}}. Open a request link here to say yes or no.</p>
+  <a class="button" href="./">See the rail</a>
+</header>
+{{sampleNote}}
+<main class="owner">
+  <section id="request" class="answer" hidden></section>
+  <section aria-labelledby="loans-title">
+    <h2 id="loans-title">Out on loan</h2>
+    <p id="loans-status" role="status">Reading the calendar.</p>
+    <ul id="loans" class="loans"></ul>
+  </section>
+</main>
+</body>
+</html>

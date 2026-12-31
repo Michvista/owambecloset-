@@ -1,0 +1,147 @@
+@font-face { font-family: "Caprasimo"; src: url("fonts/caprasimo.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url("fonts/albert-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* theme.css sets --wall, --ink, --accent and --rod for each closet. */
+:root {
+  --paper: #fff;
+  --soft: color-mix(in srgb, var(--ink) 68%, var(--wall));
+  --line: color-mix(in srgb, var(--ink) 22%, var(--wall));
+  --bad: #a11414;
+  --display: "Caprasimo", Georgia, serif;
+  --gutter: clamp(16px, 4vw, 56px);
+}
+* { box-sizing: border-box; }
+html { background: var(--wall); scroll-behavior: auto; }
+body { margin: 0; color: var(--ink); font: 1.0625rem/1.5 "Albert Sans", sans-serif; }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.75rem; }
+h2:focus, h1:focus { outline: none; }
+p { margin: 0 0 .75em; max-width: 62ch; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hint { color: var(--soft); font-size: .9375rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; background: var(--paper); padding: 8px 12px; z-index: 2; }
+
+button, .button {
+  display: inline-block; min-height: 44px; padding: 9px 18px; border: 2px solid var(--accent); border-radius: 6px;
+  background: var(--accent); color: #fff; font: 600 1rem/1.4 "Albert Sans", sans-serif; text-decoration: none; cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: default; }
+button.quiet { background: transparent; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+input:not([type="checkbox"], [type="radio"]), textarea, select {
+  width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--soft); border-radius: 6px;
+  background: var(--paper); color: var(--ink); font: inherit;
+}
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field .hint { margin: 4px 0 0; }
+.field-error { color: var(--bad); font-weight: 600; margin: 4px 0 0; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 14px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 28px var(--gutter) 20px; }
+.top h1 { font-size: clamp(2.75rem, 8vw, 5.5rem); flex: 1 1 100%; }
+.top p { flex: 0 1 auto; margin: 0; font-size: 1.1875rem; }
+.sample { margin: 0; max-width: none; padding: 10px var(--gutter); background: var(--ink); color: var(--wall); }
+
+/* The rail: one rod, everything hangs from it, and what is lent out leaves its hanger. */
+.rail-section { padding-top: 24px; }
+.rail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 0 var(--gutter); }
+.rail-head label { font-size: 1.1875rem; }
+.rail-head input { width: auto; }
+.rail-head p { margin: 0; flex: 1 1 240px; }
+.rail-scroll { overflow-x: auto; margin-top: 16px; scroll-padding: var(--gutter); }
+.rail { display: flex; width: max-content; min-width: 100%; margin: 0; padding: 0 var(--gutter) 24px; list-style: none; position: relative; }
+.rail::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 9px; background: var(--rod); border-radius: 5px; }
+.hung {
+  width: 184px; padding: 0 8px 10px; border: 0; background: none; color: var(--ink); text-align: center; position: relative; border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; height: 100%;
+}
+.hung img { width: 168px; height: 252px; object-fit: contain; display: block; transform-origin: 50% 18px; }
+.hung .name { font-weight: 600; line-height: 1.25; }
+.hung .tag { font-weight: 400; font-size: .9375rem; color: var(--soft); }
+.hung.out .name { color: var(--soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .hung img { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .hung:hover img, .hung:focus-visible img { transform: rotate(-3deg); }
+}
+
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); background: var(--paper); }
+.ask > section { padding: 36px var(--gutter); }
+.ask h2 { margin-bottom: 10px; }
+.details { background: color-mix(in srgb, var(--wall) 45%, var(--paper)); }
+
+.answer { margin: 20px var(--gutter) 0; padding: 24px; background: var(--paper); border: 3px solid var(--accent); border-radius: 6px; }
+.answer[hidden] { display: none; }
+.answer h2 { margin-bottom: 10px; }
+.asked { display: grid; grid-template-columns: minmax(110px, 200px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.asked img, dialog.item img { width: 100%; height: auto; }
+.when { font-size: 1.25rem; font-weight: 600; }
+blockquote { margin: 0 0 1em; padding-left: 14px; border-left: 3px solid var(--rod); overflow-wrap: anywhere; }
+.owner { padding: 0 var(--gutter) 48px; }
+.owner .answer { margin: 20px 0 0; }
+.owner > section:last-child { padding-top: 36px; }
+.loans { list-style: none; padding: 0; margin: 12px 0; max-width: 760px; }
+.loans li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding: 10px 0; border-top: 1px solid var(--line); }
+.share textarea { resize: vertical; overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 12px 0 18px; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.out-dates { font-weight: 600; }
+dialog.item {
+  width: min(820px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 28px; border: 0; border-radius: 10px; color: var(--ink); background: var(--paper);
+  grid-template-columns: minmax(120px, 240px) minmax(0, 1fr); gap: 28px; overflow: auto;
+}
+dialog.item[open] { display: grid; }
+dialog.item.one { grid-template-columns: minmax(0, 1fr); width: min(560px, calc(100% - 24px)); }
+dialog::backdrop { background: color-mix(in srgb, var(--ink) 60%, transparent); }
+
+.window { background: var(--paper); }
+.window main { max-width: 600px; margin: 0 auto; padding: 24px 18px 40px; }
+.window h1 { font-size: 1.9rem; margin-bottom: 12px; }
+.window .asked { grid-template-columns: 110px minmax(0, 1fr); }
+
+footer { padding: 28px var(--gutter) 40px; }
+
+/* The runtime's chat, in this closet's colours. */
+#agent-app {
+  --ns-font: "Albert Sans", sans-serif; --ns-bg: var(--paper); --ns-fg: var(--ink); --ns-primary: var(--accent); --ns-accent: var(--accent);
+  --ns-border: var(--line); --ns-panelbg: var(--paper); --ns-msgbg: color-mix(in srgb, var(--wall) 45%, var(--paper)); --ns-muted: var(--soft);
+  display: grid; gap: 14px;
+}
+#agent-app > div { min-width: 0; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(640px, 80dvh); }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; min-height: 0; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-consent { background: #fff8db; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-private-value { overflow-wrap: anywhere; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .ask { grid-template-columns: minmax(0, 1fr); }
+  .ask > section { padding-block: 28px; }
+}
+@media (max-width: 560px) {
+  .hung { width: 150px; }
+  .hung img { width: 134px; height: 201px; }
+  .rail::before { top: 10px; height: 8px; }
+  dialog.item { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  dialog.item > img { width: 120px; }
+  .asked { grid-template-columns: 90px minmax(0, 1fr); gap: 14px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .facts dd { margin-bottom: 8px; }
+}

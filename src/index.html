@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}</title>
+<meta name="description" content="Clothes {{owner}} lends to friends. Ask this closet, and your friends' closets, for an outfit.">
+<meta name="theme-color" content="{{wall}}">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+<script type="module" src="js/page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#assistant">Skip to the assistant</a>
+<header class="top">
+  <h1>{{name}}</h1>
+  <p>{{welcome}}</p>
+  <a class="button" href="#assistant">Ask for an outfit</a>
+</header>
+{{sampleNote}}
+<main>
+  <section id="answer" class="answer" hidden></section>
+  <section class="rail-section" aria-labelledby="rail-title">
+    <div class="rail-head">
+      <h2 id="rail-title">On the rail</h2>
+      <label for="rail-date">on</label>
+      <input type="date" id="rail-date">
+      <p id="rail-count" role="status"></p>
+    </div>
+    <div class="rail-scroll" tabindex="0" role="region" aria-label="Clothes on the rail. Scroll sideways for more.">
+      <ul id="rail" class="rail"></ul>
+    </div>
+  </section>
+  <div class="ask">
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask for an outfit</h2>
+      <p>Try “Emerald green, size 12, for an owambe on Saturday.” The assistant looks here, then asks you before it contacts {{friends}}.</p>
+      <p id="assistant-status" class="hint" role="status">Connecting the assistant. If this message stays, it could not load, and you can still borrow from the rail.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="settings"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <p class="hint">Your messages and this closet’s items go to the AI provider you choose. Friends’ closets run on your key too.</p>
+    </section>
+    <section class="details" aria-labelledby="details-title">
+      <h2 id="details-title">My details</h2>
+      <p>Saved in this browser only.</p>
+      <form id="details-form">
+        <div class="field"><label for="my-name">Name</label><input id="my-name" autocomplete="given-name" maxlength="40" aria-describedby="my-name-hint"><p class="hint" id="my-name-hint">Goes only in request links you send.</p></div>
+        <div class="field"><label for="my-size">Size</label><input id="my-size" maxlength="12" autocomplete="off" aria-describedby="my-size-hint"></div>
+        <div class="field"><label for="my-date">Day of the event</label><input type="date" id="my-date" aria-describedby="my-size-hint"><p class="hint" id="my-size-hint">Size and day go to a friend’s closet after you press Allow. The AI never sees what you save here.</p></div>
+        <div class="field"><label for="my-address">Address</label><textarea id="my-address" rows="2" maxlength="200" autocomplete="street-address" aria-describedby="my-address-hint"></textarea><p class="hint" id="my-address-hint">Never goes to the AI or to any closet. When a friend says yes, you can send it to them yourself.</p></div>
+        <button type="submit">Save my details</button>
+        <p id="details-status" class="hint" role="status"></p>
+      </form>
+    </section>
+  </div>
+</main>
+<footer>
+  <p><a href="owner.html">I’m {{owner}}</a></p>
+  <p>This closet runs on its own. <a href="{{network}}.network.json">Read its agents’ instructions</a>, or <a href="{{source}}">host your own closet</a>.</p>
+</footer>
+</body>
+</html>

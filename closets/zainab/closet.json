@@ -1,0 +1,303 @@
+{
+  "name": "Zainab’s closet",
+  "owner": "Zainab",
+  "area": "Surulere",
+  "welcome": "Kaftans, bubus and the good shoes. Zainab lends to friends who ask early.",
+  "sample": true,
+  "friends": [
+    "ada",
+    "bisi"
+  ],
+  "theme": {
+    "wall": "#fbd3dc",
+    "ink": "#451021",
+    "accent": "#a31545",
+    "rod": "#3f3a45"
+  },
+  "items": [
+    {
+      "id": "emerald-silk-bubu",
+      "name": "Emerald silk bubu",
+      "type": "bubu",
+      "colours": [
+        "emerald green"
+      ],
+      "fits": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "measurements": "Bust 124cm, length 146cm",
+      "fabric": "Silk",
+      "care": "Dry clean only",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "church",
+        "mosque",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#0d8a5b",
+        "pattern": "plain",
+        "trim": "#e0bd5a"
+      },
+      "out": [
+        {
+          "from": "2027-01-07",
+          "to": "2027-01-11"
+        }
+      ]
+    },
+    {
+      "id": "mint-lace-set",
+      "name": "Mint lace iro and buba",
+      "type": "iro and buba",
+      "colours": [
+        "mint green"
+      ],
+      "fits": [
+        "10",
+        "12",
+        "14"
+      ],
+      "measurements": "Bust 100cm, wrapper ties to fit",
+      "fabric": "Cord lace",
+      "care": "Hand wash cold, dry flat",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "church"
+      ],
+      "drawing": {
+        "cloth": "#8fd3b6",
+        "pattern": "lace",
+        "trim": "#e7f7ef"
+      },
+      "out": []
+    },
+    {
+      "id": "navy-kaftan",
+      "name": "Navy embroidered kaftan",
+      "type": "kaftan",
+      "colours": [
+        "navy",
+        "silver"
+      ],
+      "fits": [
+        "M",
+        "L"
+      ],
+      "measurements": "Chest 112cm, length 110cm",
+      "fabric": "Cashmere wool blend",
+      "care": "Dry clean only",
+      "lend": "anyone",
+      "occasions": [
+        "mosque",
+        "traditional wedding",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#1d2b57",
+        "pattern": "plain",
+        "trim": "#ccd2e0"
+      },
+      "out": []
+    },
+    {
+      "id": "rose-gold-heels",
+      "name": "Rose gold heels",
+      "type": "shoes",
+      "colours": [
+        "rose gold"
+      ],
+      "fits": [
+        "UK 5",
+        "UK 6"
+      ],
+      "measurements": "Heel 9cm",
+      "fabric": "Satin",
+      "care": "Dry weather only",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "white wedding",
+        "birthday",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#d99a8a",
+        "pattern": "plain",
+        "trim": "#a8685a"
+      },
+      "out": []
+    },
+    {
+      "id": "purple-gele",
+      "name": "Plum gele",
+      "type": "gele",
+      "colours": [
+        "plum purple"
+      ],
+      "fits": [
+        "one size"
+      ],
+      "measurements": "180cm by 85cm",
+      "fabric": "Paris headtie",
+      "care": "Roll it, never fold it",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "church"
+      ],
+      "drawing": {
+        "cloth": "#6a2a6e",
+        "pattern": "stripe",
+        "trim": "#b77ab9"
+      },
+      "out": []
+    },
+    {
+      "id": "ivory-gown",
+      "name": "Ivory beaded gown",
+      "type": "gown",
+      "colours": [
+        "ivory"
+      ],
+      "fits": [
+        "10",
+        "12"
+      ],
+      "measurements": "Bust 92cm, waist 75cm, length 150cm",
+      "fabric": "Beaded tulle",
+      "care": "Dry clean only",
+      "lend": "ask",
+      "occasions": [
+        "white wedding",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#f0e8d6",
+        "pattern": "sequin",
+        "trim": "#c9b98f"
+      },
+      "out": []
+    },
+    {
+      "id": "burnt-orange-bubu",
+      "name": "Burnt orange adire bubu",
+      "type": "bubu",
+      "colours": [
+        "burnt orange"
+      ],
+      "fits": [
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "measurements": "Bust 126cm, length 142cm",
+      "fabric": "Cotton adire",
+      "care": "Wash alone, the dye runs",
+      "lend": "anyone",
+      "occasions": [
+        "birthday",
+        "church",
+        "mosque"
+      ],
+      "drawing": {
+        "cloth": "#d2601f",
+        "pattern": "adire",
+        "trim": "#fbe3c4"
+      },
+      "out": []
+    },
+    {
+      "id": "gold-coral-beads",
+      "name": "Gold and coral beads",
+      "type": "beads",
+      "colours": [
+        "gold",
+        "coral"
+      ],
+      "fits": [
+        "one size"
+      ],
+      "measurements": "Necklace 50cm, earrings",
+      "fabric": "Coral and gold plate",
+      "care": "Keep away from perfume",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "traditional wedding"
+      ],
+      "drawing": {
+        "cloth": "#d8a62f",
+        "pattern": "plain",
+        "trim": "#e8674f"
+      },
+      "out": []
+    },
+    {
+      "id": "grey-agbada",
+      "name": "Grey agbada, three pieces",
+      "type": "agbada",
+      "colours": [
+        "grey"
+      ],
+      "fits": [
+        "M",
+        "L"
+      ],
+      "measurements": "Chest 116cm, trouser waist 90cm",
+      "fabric": "Cashmere wool blend",
+      "care": "Dry clean only",
+      "lend": "ask",
+      "occasions": [
+        "owambe",
+        "traditional wedding",
+        "mosque"
+      ],
+      "drawing": {
+        "cloth": "#8d929c",
+        "pattern": "plain",
+        "trim": "#dfe3ea"
+      },
+      "out": [
+        {
+          "from": "2027-01-29",
+          "to": "2027-02-01"
+        }
+      ]
+    },
+    {
+      "id": "red-clutch",
+      "name": "Red satin clutch",
+      "type": "bag",
+      "colours": [
+        "red"
+      ],
+      "fits": [
+        "one size"
+      ],
+      "measurements": "25cm by 12cm",
+      "fabric": "Satin",
+      "care": "Spot clean",
+      "lend": "anyone",
+      "occasions": [
+        "owambe",
+        "birthday",
+        "dinner"
+      ],
+      "drawing": {
+        "cloth": "#c01f33",
+        "pattern": "plain",
+        "trim": "#e6b14a"
+      },
+      "out": []
+    }
+  ]
+}

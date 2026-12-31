@@ -10,12 +10,12 @@ Built for the Cognizant Open Agentic Web challenge, on its
 [browser runtime](https://github.com/cognizant-ai-labs/agentic-web).
 
 **The three closets here are samples.** Ada, Bisi, Zainab and their clothes are made up, the
-pictures are computer drawings (`scripts/cloth/`), and each site says so at the top.
+pictures are drawings made by code (`npm run draw`), and each site says so at the top.
 
 ## What happens
 
 1. On Ada's closet you ask: "Emerald green, size 12, for an owambe on Saturday."
-2. Ada's assistant looks on her own rail, then asks before it contacts Bisi's or Zainab's closet.
+2. Ada's assistant looks in her own closet, then asks before it contacts Bisi's or Zainab's closet.
 3. Each closet answers from its own list and calendar. Something lent out is never offered as free.
 4. You pick Bisi's gown. A window opens on Bisi's site, where you type your name and get a link.
 5. You send Bisi the link. It opens on Bisi's closet, and Bisi says yes or no.

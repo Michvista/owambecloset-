@@ -7,7 +7,7 @@
 <meta name="description" content="Clothes {{owner}} lends to friends. Ask this closet, and your friends' closets, for an outfit.">
 <meta name="theme-color" content="{{wall}}">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme.css">
 <script type="module" src="js/page.js"></script>
@@ -15,35 +15,39 @@
 </head>
 <body>
 <a class="skip" href="#assistant">Skip to the assistant</a>
-<header class="top">
-  {{sampleNote}}
-  <h1>{{name}}</h1>
+<header class="hero">
+  <div class="bar">
+    <a class="mark" href="./">{{name}}</a>
+    <nav aria-label="Main"><a href="#clothes">Clothes</a><a href="#friends">Friends’ closets</a><a href="owner.html">I’m {{owner}}</a></nav>
+  </div>
+  <h1>Wear something of {{owner}}’s to the party</h1>
+  <div class="lineup" aria-hidden="true">{{lineup}}</div>
 </header>
+<form id="quick-ask" class="quick-ask">
+  <label for="quick-text">What do you need to wear?</label>
+  <div class="box"><input id="quick-text" maxlength="300" autocomplete="off" placeholder="Emerald green, size 12, on Saturday"><button type="submit">Ask</button></div>
+  <p>The assistant looks here first. If you allow it, it asks {{bothFriends}} too.</p>
+</form>
 <main>
   <section id="answer" class="answer" hidden></section>
-  <section class="wardrobe" aria-labelledby="rail-title">
-    <h2 id="rail-title" class="unseen">On the rail</h2>
-    <div class="rail-scroll" tabindex="0" role="region" aria-label="Clothes on the rail. Scroll sideways for more.">
-      <ul id="rail" class="rail"></ul>
-    </div>
-    <div class="floor">
-      <div class="when-here">
-        <label for="rail-date">Show what’s here on</label>
-        <input type="date" id="rail-date">
-        <p id="rail-count" role="status"></p>
+  <section id="clothes" class="clothes" aria-labelledby="rail-title">
+    <div class="clothes-head">
+      <h2 id="rail-title">What you can borrow</h2>
+      <div class="filters">
+        <div><label for="rail-size">Size</label><select id="rail-size"><option value="">Any size</option></select></div>
+        <div><label for="rail-date">On this day</label><input type="date" id="rail-date"></div>
       </div>
-      <form id="quick-ask" class="quick-ask">
-        <label for="quick-text">What do you need to wear?</label>
-        <div><input id="quick-text" maxlength="300" autocomplete="off" placeholder="Emerald green, size 12, for an owambe on Saturday"><button type="submit">Ask</button></div>
-      </form>
+      <p id="rail-count" role="status"></p>
+      {{sampleNote}}
     </div>
+    <ul id="rail" class="rail"></ul>
   </section>
   <div class="ask">
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
       <div class="intro">
         <h2 id="assistant-heading">Ask three closets at once</h2>
-        <p>The assistant looks on {{owner}}’s rail, then asks you before it contacts {{friends}}.</p>
-        <p id="assistant-status" class="hint" role="status">Connecting the assistant. If this message stays, it could not load, and you can still borrow from the rail.</p>
+        <p>The assistant looks in {{owner}}’s closet, then asks you before it contacts {{friends}}.</p>
+        <p id="assistant-status" class="hint" role="status">Connecting the assistant. If this message stays, it could not load, and you can still borrow anything above.</p>
         <button type="button" id="connect" class="bright" hidden>Connect an AI provider</button>
         <p class="hint">Your messages and this closet’s items go to the AI provider you choose. Friends’ closets run on your key too.</p>
       </div>
@@ -66,12 +70,15 @@
       </form>
     </section>
   </div>
-  <nav class="doors" aria-label="Friends’ closets">
+  <section id="friends" class="friends" aria-labelledby="friends-title">
+    <h2 id="friends-title">Friends’ closets</h2>
+    <div class="doors">
     {{doors}}
-  </nav>
+    </div>
+  </section>
 </main>
 <footer>
-  <p><a href="owner.html">I’m {{owner}}</a></p>
+  <p class="big">{{name}}</p>
   <p>This closet runs on its own. <a href="{{network}}.network.json">Read its agents’ instructions</a>, or <a href="{{source}}">host your own closet</a>.</p>
 </footer>
 </body>

@@ -1,13 +1,14 @@
 // Build one closet into a folder that any static host can serve.
 //   node scripts/build.mjs --closet ada --mode live --out public
-// On Vercel, CLOSET sets the closet. The three closets share code, never data or addresses.
+// On Vercel, CLOSET sets the closet. The three closets share code, never calendars or requests.
 import { spawnSync } from "node:child_process";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { LEND_RULES, OCCASIONS, TYPES } from "../src/js/closet.js";
+import { LEND_RULES, OCCASIONS, STANDS, TYPES } from "../src/js/closet.js";
 import { isDate } from "../src/js/dates.js";
+import { SKINS, svg, wearing } from "./draw/figures.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL = path.join(ROOT, "vendor/agentify-website");
@@ -22,7 +23,25 @@ const fill = (template, values) => template.replace(/\{\{(\w+)\}\}/g, (_, name) 
 });
 
 /** The browser tab's icon: a hanger in the closet's colours. */
-const icon = ({ wall, ink }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${wall}"/><path d="M13 9a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.6v1L27 22.500H5l11-8.100" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const icon = ({ wall, ink }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="${wall}"/><path d="M13 9a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.6v1L27 22.500H5l11-8.100" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/**
+ * Who stands at the top of the page. A sample closet gets drawn people, styled with the gele, beads and fila that the
+ * closet also lends. A real closet gets its own photos.
+ */
+async function lineup(closet, items, out) {
+  const worn = closet.items.filter((item) => !STANDS.includes(item.type));
+  if (!worn.every((item) => item.look)) return items.filter((item) => !STANDS.includes(item.type)).slice(0, 5).map((item) => `<img class="photo" src="${item.image}" alt="">`).join("");
+  const has = (type) => closet.items.find((item) => item.type === type)?.look;
+  await mkdir(path.join(out, "img/party"), { recursive: true });
+  const people = await Promise.all(worn.map(async ({ id, look }, at) => {
+    const man = ["agbada", "kaftan"].includes(look.shape);
+    const add = man ? { fila: has("fila") } : { gele: at % 4 === 1 && look.weave !== "ankara" ? has("gele") : undefined, beads: at % 3 !== 2 && look.shape !== "bubu" ? has("beads") : undefined };
+    await writeFile(path.join(out, `img/party/${id}.svg`), svg(wearing(look, { skin: SKINS[(at * 2 + 1) % SKINS.length], add }), "0 -50 600 850"));
+    return `<img src="img/party/${id}.svg" alt="" width="600" height="850">`;
+  }));
+  return people.join("");
+}
 
 /** Problems with a closet file, in words its owner can act on. */
 export function closetProblems(closet) {
@@ -84,9 +103,9 @@ export async function build({ id, mode, out }) {
   const origin = originOf(id, origins, mode);
   const network = networkName(id);
   const friends = await Promise.all(closet.friends.map(async (friend) => {
-    const { name, owner, area, theme } = await readJson(`closets/${friend}/closet.json`);
+    const { name, owner, area, theme, items } = await readJson(`closets/${friend}/closet.json`);
     const home = originOf(friend, origins, mode);
-    return { name, owner, area, theme, origin: home, url: `${home}/${networkName(friend)}` };
+    return { id: friend, name, owner, area, theme, items: items.filter((item) => !STANDS.includes(item.type)).slice(0, 4), origin: home, url: `${home}/${networkName(friend)}` };
   }));
   const urls = friends.map((friend) => friend.url);
 
@@ -99,19 +118,27 @@ export async function build({ id, mode, out }) {
   const items = await Promise.all(closet.items.map(async ({ look, photo, photoAlt, ...item }) => {
     const image = `img/${item.id}${path.extname(photo)}`;
     await cp(path.join(ROOT, "closets", id, photo), path.join(out, image));
-    return { ...item, image, imageAlt: photoAlt || `${closet.owner}'s ${item.name}`, drawn: Boolean(look) };
+    return { ...item, image, imageAlt: photoAlt || `${closet.owner}'s ${item.name}`, drawn: Boolean(look), ground: look?.ground };
   }));
+  // A few pictures of each friend's clothes are copied in, so showing them never contacts the friend's site.
+  const peeks = await Promise.all(friends.map((friend) => Promise.all(friend.items.map(async ({ id: item, photo, look }) => {
+    const image = `img/friends/${friend.id}-${item}${path.extname(photo)}`;
+    await mkdir(path.join(out, "img/friends"), { recursive: true });
+    await cp(path.join(ROOT, "closets", friend.id, photo), path.join(out, image));
+    return `<span class="${look ? "" : "photo"}" style="--ground: ${look?.ground ?? friend.theme.wall}"><img src="${image}" alt="" loading="lazy"></span>`;
+  }))));
   await writeFile(path.join(out, "img/icon.svg"), icon(closet.theme));
   const data = { id, name: closet.name, owner: closet.owner, area: closet.area, origin, friends: friends.map(({ name, origin: home }) => ({ name, origin: home })), items };
   await writeFile(path.join(out, "js/closet-data.js"), `// Written by scripts/build.mjs from closets/${id}/closet.json.\nexport const CLOSET = ${JSON.stringify(data, null, 2)};\n`);
   const { wall, floor, ink, accent } = closet.theme;
-  await writeFile(path.join(out, "theme.css"), `:root { --wall: ${wall}; --floor: ${floor}; --letters: ${closet.name.length}; --ink: ${ink}; --accent: ${accent}; }\n`);
+  await writeFile(path.join(out, "theme.css"), `:root { --wall: ${wall}; --floor: ${floor}; --ink: ${ink}; --accent: ${accent}; }\n`);
 
   const names = friends.map((friend) => friend.name).join(" or ");
   const page = {
-    name: escapeHtml(closet.name), owner: escapeHtml(closet.owner), welcome: escapeHtml(closet.welcome), friends: escapeHtml(names), wall, network, source: SOURCE,
-    doors: friends.map((friend) => `<a class="door" href="${friend.origin}/" style="--wall: ${friend.theme.wall}; --ink: ${friend.theme.ink}"><strong>${escapeHtml(friend.name)}</strong><span>${escapeHtml(friend.area)}</span></a>`).join("\n    "),
-    sampleNote: closet.sample ? `<p class="sample">Sample closet. ${escapeHtml(closet.owner)} and these clothes are made up, and the pictures are computer drawings.</p>` : "",
+    name: escapeHtml(closet.name), owner: escapeHtml(closet.owner), welcome: escapeHtml(closet.welcome), friends: escapeHtml(names), bothFriends: escapeHtml(friends.map((friend) => friend.name).join(" and ")), wall, network, source: SOURCE,
+    lineup: await lineup(closet, items, out),
+    doors: friends.map((friend, at) => `<a class="door" href="${friend.origin}/" style="--wall: ${friend.theme.wall}"><span class="peek">${peeks[at].join("")}</span><strong>${escapeHtml(friend.name)}</strong><span>${escapeHtml(friend.area)}</span></a>`).join("\n    "),
+    sampleNote: closet.sample ? `<p class="sample">Sample closet. ${escapeHtml(closet.owner)} and these clothes are made up, and the pictures are drawings.</p>` : "",
   };
   for (const file of ["index.html", "owner.html"]) await writeFile(path.join(out, file), fill(await readFile(path.join(ROOT, "src", file), "utf8"), page));
 

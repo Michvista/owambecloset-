@@ -62,6 +62,11 @@ try {
   assert.equal(await page.locator("#rail li").count(), 10);
   await shot(page, "ada-home", { fullPage: true });
 
+  await page.selectOption("#rail-size", "8");
+  await page.getByText("4 of 4 in size 8 free").waitFor();
+  await page.selectOption("#rail-size", "");
+  assert.deepEqual(friendsContacted(), [], "showing friends' clothes contacted their sites");
+
   await page.fill("#my-name", NAME);
   await page.fill("#my-size", "14");
   await page.fill("#my-date", saturday);

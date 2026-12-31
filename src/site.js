@@ -116,6 +116,6 @@ try {
     greet("What are you dressing for? Tell me the colour and the day. I’ll look here, and ask your friends’ closets if you allow it.");
   }
 } catch (error) {
-  status.textContent = "The assistant could not load. You can still look through the rail and borrow from there.";
+  status.textContent = "The assistant could not load. You can still look through the clothes and borrow them.";
   console.error("Assistant startup failed", error);
 }

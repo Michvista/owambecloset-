@@ -4,6 +4,8 @@ import { addDays, daysBetween, isDate, overlaps, readable, today, weekday } from
 import { colourMatch } from "./colours.js";
 
 export const TYPES = ["gown", "bubu", "iro and buba", "skirt and blouse", "agbada", "kaftan", "gele", "fila", "bag", "shoes", "beads"];
+/** Things that sit in a tile rather than hang in it. */
+export const STANDS = ["gele", "fila", "bag", "shoes", "beads"];
 export const OCCASIONS = ["owambe", "traditional wedding", "white wedding", "birthday", "church", "mosque", "dinner"];
 export const LEND_RULES = {
   anyone: "Anyone in the group can borrow it",
@@ -12,7 +14,7 @@ export const LEND_RULES = {
 export const MAX_DAYS = 14;
 const FURTHEST = 180;
 
-const cleanSize = (size) => String(size).toLowerCase().replace(/\b(uk|size)\b/g, "").trim();
+export const cleanSize = (size) => String(size).toLowerCase().replace(/\b(uk|size)\b/g, "").trim();
 
 export class Closet {
   /**

@@ -9,10 +9,10 @@
     "zainab"
   ],
   "theme": {
-    "wall": "#e3dcf5",
-    "ink": "#2b1450",
-    "accent": "#5a2ca0",
-    "rod": "#b08a3c"
+    "wall": "#ff8fb8",
+    "ink": "#3b0a24",
+    "accent": "#00573a",
+    "floor": "#f4649c"
   },
   "items": [
     {
@@ -35,10 +35,18 @@
         "white wedding",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#7a1531",
-        "pattern": "plain",
-        "trim": "#d9b45b"
+      "photo": "img/burgundy-velvet-gown.webp",
+      "photoAlt": "Burgundy velvet gown, drawn by computer",
+      "look": {
+        "shape": "gown",
+        "weave": "velvet",
+        "cloth": "#8c1233",
+        "trim": "#d9b45b",
+        "cut": {
+          "cut": "aline",
+          "sleeves": "long",
+          "belt": "#d3a848"
+        }
       },
       "out": []
     },
@@ -64,10 +72,13 @@
         "traditional wedding",
         "church"
       ],
-      "drawing": {
-        "cloth": "#a98bd6",
-        "pattern": "lace",
-        "trim": "#dfe3ea"
+      "photo": "img/lilac-lace-iro-buba.webp",
+      "photoAlt": "Lilac lace iro and buba, drawn by computer",
+      "look": {
+        "shape": "iro and buba",
+        "weave": "lace",
+        "cloth": "#a77fe0",
+        "trim": "#efe6ff"
       },
       "out": [
         {
@@ -96,10 +107,13 @@
         "traditional wedding",
         "church"
       ],
-      "drawing": {
-        "cloth": "#f0705a",
-        "pattern": "stripe",
-        "trim": "#e2b64a"
+      "photo": "img/coral-aso-oke-gele.webp",
+      "photoAlt": "Coral aso oke gele, drawn by computer",
+      "look": {
+        "shape": "gele",
+        "weave": "asooke",
+        "cloth": "#ff5f45",
+        "trim": "#f5c75a"
       },
       "out": []
     },
@@ -123,10 +137,16 @@
         "birthday",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#1f1b26",
-        "pattern": "sequin",
-        "trim": "#8c8598"
+      "photo": "img/black-sequin-gown.webp",
+      "photoAlt": "Black sequin gown, drawn by computer",
+      "look": {
+        "shape": "gown",
+        "weave": "sequin",
+        "cloth": "#23202c",
+        "trim": "#ffffff",
+        "cut": {
+          "cut": "mermaid"
+        }
       },
       "out": []
     },
@@ -151,10 +171,13 @@
         "birthday",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#d2a63f",
-        "pattern": "plain",
-        "trim": "#8a6a1c"
+      "photo": "img/gold-clutch.webp",
+      "photoAlt": "Gold clutch, drawn by computer",
+      "look": {
+        "shape": "bag",
+        "weave": "metallic",
+        "cloth": "#d9a227",
+        "trim": "#ffffff"
       },
       "out": []
     },
@@ -181,10 +204,13 @@
         "church",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#2b3f8f",
-        "pattern": "adire",
-        "trim": "#e9ecfa"
+      "photo": "img/adire-bubu.webp",
+      "photoAlt": "Indigo adire bubu, drawn by computer",
+      "look": {
+        "shape": "bubu",
+        "weave": "adire",
+        "cloth": "#1b2f8f",
+        "trim": "#dfe6ff"
       },
       "out": []
     },
@@ -207,10 +233,13 @@
         "owambe",
         "traditional wedding"
       ],
-      "drawing": {
-        "cloth": "#a3262f",
-        "pattern": "plain",
-        "trim": "#d9b45b"
+      "photo": "img/wine-coral-beads.webp",
+      "photoAlt": "Wine coral beads, drawn by computer",
+      "look": {
+        "shape": "beads",
+        "weave": "plain",
+        "cloth": "#b01e2a",
+        "trim": "#e2b13c"
       },
       "out": []
     },
@@ -235,10 +264,13 @@
         "church",
         "white wedding"
       ],
-      "drawing": {
-        "cloth": "#d0217f",
-        "pattern": "ankara",
-        "trim": "#f7a531"
+      "photo": "img/fuchsia-ankara-set.webp",
+      "photoAlt": "Fuchsia ankara skirt and blouse, drawn by computer",
+      "look": {
+        "shape": "skirt and blouse",
+        "weave": "ankara",
+        "cloth": "#e01884",
+        "trim": "#ffb01f"
       },
       "out": []
     },
@@ -263,10 +295,13 @@
         "birthday",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#b9bec9",
-        "pattern": "plain",
-        "trim": "#7d8494"
+      "photo": "img/silver-block-heels.webp",
+      "photoAlt": "Silver block heels, drawn by computer",
+      "look": {
+        "shape": "shoes",
+        "weave": "metallic",
+        "cloth": "#c3c8d4",
+        "trim": "#ffffff"
       },
       "out": []
     },
@@ -290,10 +325,13 @@
         "dinner",
         "birthday"
       ],
-      "drawing": {
-        "cloth": "#e3c79a",
-        "pattern": "plain",
-        "trim": "#b98d4c"
+      "photo": "img/champagne-wrap-gown.webp",
+      "photoAlt": "Champagne satin wrap gown, drawn by computer",
+      "look": {
+        "shape": "wrap gown",
+        "weave": "satin",
+        "cloth": "#e8c48c",
+        "trim": "#ffffff"
       },
       "out": [
         {

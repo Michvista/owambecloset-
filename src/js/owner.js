@@ -1,7 +1,7 @@
 // The owner's side: answer a request link, and see or clear what is out.
 import { CLOSET } from "./closet-data.js";
 import { changeCalendar, openCloset } from "./calendar.js";
-import { midSentence } from "./borrow-form.js";
+import { itemPicture, midSentence } from "./borrow-form.js";
 import { readable } from "./dates.js";
 import { el, field, showError } from "./dom.js";
 import { answerLink, readRequest } from "./links.js";
@@ -72,8 +72,8 @@ async function showRequest() {
   });
   box.replaceChildren(
     el("div", { className: "asked" },
-      el("img", { src: item.image, alt: item.imageAlt, width: 200, height: 300 }),
-      el("div", {},
+      itemPicture(item),
+      el("div", { className: "words" },
         el("h2", { textContent: `${request.name} wants to borrow your ${midSentence(item.name)}` }),
         el("p", { className: "when", textContent: `${readable(request.from)} to ${readable(request.to)}` }),
         request.note && el("blockquote", { textContent: request.note }),
@@ -105,7 +105,11 @@ async function showLoans() {
       await showLoans();
       status.textContent = "Cleared. It shows as free again.";
     });
-    return el("li", {}, el("span", { textContent: `${closet.item(loan.itemId)?.name || loan.itemId}, ${readable(loan.from)} to ${readable(loan.to)} (${loan.ref})` }), back);
+    const item = closet.item(loan.itemId);
+    return el("li", {},
+      item && el("img", { src: item.image, alt: "" }),
+      el("p", {}, el("strong", { textContent: item?.name || loan.itemId }), el("span", { textContent: `${readable(loan.from)} to ${readable(loan.to)}` }), el("span", { textContent: `Reference ${loan.ref}` })),
+      back);
   }));
 }
 

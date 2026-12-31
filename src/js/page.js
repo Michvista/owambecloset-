@@ -1,7 +1,7 @@
 // The closet page: the rail, one item's dialog, the visitor's details and answers from friends.
 import { CLOSET } from "./closet-data.js";
 import { openCloset } from "./calendar.js";
-import { borrowForm, itemFacts, midSentence, sentPanel } from "./borrow-form.js";
+import { borrowForm, itemFacts, itemPicture, midSentence, sentPanel } from "./borrow-form.js";
 import { addDays, readable, today } from "./dates.js";
 import { el } from "./dom.js";
 import { readAnswer } from "./links.js";
@@ -10,7 +10,16 @@ import { sharePanel } from "./share-panel.js";
 
 const $ = (id) => document.getElementById(id);
 
+// Things that stand on a box in the wardrobe. The rest hang from the rail.
+const STANDS = ["gele", "fila", "bag", "shoes", "beads"];
+
 const fits = (item) => (item.fits.includes("one size") ? "One size" : `Fits ${item.fits.join(", ")}`);
+
+export function openSettings() {
+  const settings = document.querySelector("#agent-app .ns-settings");
+  if (settings) settings.open = true;
+  $("ns-key")?.focus();
+}
 
 export class Page {
   static async start() {
@@ -21,6 +30,7 @@ export class Page {
     day.value = myDetails().date || today();
     day.addEventListener("change", Page.showRail);
     window.addEventListener("hashchange", Page.showAnswer);
+    $("quick-ask").addEventListener("submit", Page.askAssistant);
     Page.showAnswer();
     await Page.showRail();
   }
@@ -33,8 +43,13 @@ export class Page {
       const clash = closet.clash(item.id, date);
       if (!clash) free += 1;
       const tag = clash ? `Out, back ${readable(addDays(clash.to, 1))}` : fits(item);
-      const button = el("button", { type: "button", className: clash ? "hung out" : "hung", data: { item: item.id } },
-        el("img", { src: clash ? "img/empty-hanger.svg" : item.image, alt: "", width: 200, height: 300 }),
+      const stands = item.drawn && STANDS.includes(item.type);
+      const kind = [stands ? "stands" : "hangs", !item.drawn && "photo", clash && "out"].filter(Boolean).join(" ");
+      const picture = clash
+        ? !stands && el("img", { src: "img/empty.webp", alt: "", width: 600, height: 800 })
+        : el("img", { src: item.image, alt: "", width: 600, height: stands ? 500 : 800, decoding: "async" });
+      const button = el("button", { type: "button", className: `hung ${kind}`, data: { item: item.id } },
+        el("span", { className: "place" }, picture),
         el("span", { className: "name", textContent: item.name }),
         el("span", { className: "tag", textContent: tag }));
       button.addEventListener("click", () => Page.openItem(item.id));
@@ -46,6 +61,23 @@ export class Page {
       : "The calendar could not be read, so some of these may be out. Reload in a minute.";
   }
 
+  /** The box under the rail hands its words to the assistant's own box. */
+  static askAssistant(event) {
+    event.preventDefault();
+    const box = $("ns-input");
+    if (!box) {
+      $("assistant").scrollIntoView();
+      return;
+    }
+    box.value = $("quick-text").value.trim();
+    $("quick-text").value = "";
+    const ready = !document.querySelector("#agent-app .ns-llmbadge.error");
+    if (ready && box.value) $("ns-send").click();
+    $("agent-app").scrollIntoView({ block: "center" });
+    if (ready) box.focus({ preventScroll: true });
+    else openSettings();
+  }
+
   static async openItem(id, dates = {}) {
     const closet = await openCloset();
     const item = closet.item(id);
@@ -55,7 +87,6 @@ export class Page {
     const close = () => dialog.close();
     const right = el("div", {},
       el("h2", { id: "item-title", textContent: item.name, tabIndex: -1, autofocus: true }),
-      el("p", { textContent: item.colours.join(", ") }),
       itemFacts(item));
     const out = closet.out(id).filter((stretch) => stretch.to >= closet.today);
     if (out.length) {
@@ -65,7 +96,7 @@ export class Page {
       item, from, to: dates.to || addDays(wanted, 1), name: myDetails().name, onCancel: close,
       onMade: (made) => Page.showSent(dialog, made),
     }));
-    dialog.append(el("img", { src: item.image, alt: item.imageAlt, width: 200, height: 300 }), right);
+    dialog.append(itemPicture(item), right);
     dialog.addEventListener("close", () => dialog.remove());
     document.body.append(dialog);
     dialog.showModal();

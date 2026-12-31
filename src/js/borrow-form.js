@@ -10,6 +10,10 @@ import { sharePanel } from "./share-panel.js";
 /** "Gold gele" as it reads inside a sentence. */
 export const midSentence = (name) => name[0].toLowerCase() + name.slice(1);
 
+/** The item on its closet's wall. The bridge window passes a full address for the image. */
+export const itemPicture = (item, src = item.image) => el("div", { className: item.drawn ? "wall" : "wall photo" },
+  el("img", { src, alt: item.imageAlt }));
+
 export function itemFacts(item) {
   const facts = [
     ["Fits", item.fits.join(", ")],

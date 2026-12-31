@@ -2,6 +2,7 @@
 import { CLOSET } from "./js/closet-data.js";
 import { el, field, showError } from "./js/dom.js";
 import { readable } from "./js/dates.js";
+import { openSettings } from "./js/page.js";
 import { needsName, reviewBorrow, saveName } from "./site-actions.js";
 
 const DIALOGS = {
@@ -84,6 +85,11 @@ async function consent(info, runtimeConsent) {
   return decision;
 }
 
+function greet(words) {
+  const first = document.querySelector("#ns-msgs .ns-msg.bot");
+  if (first) first.textContent = words;
+}
+
 const status = document.getElementById("assistant-status");
 try {
   const { boot } = await import("./runtime/index.js");
@@ -94,11 +100,20 @@ try {
   engine.onActionConfirm = (items) => review(items, runtimeReview);
   engine.onConsent = (info) => consent(info, runtimeConsent);
   if (needsKey(engine)) {
-    status.textContent = "The assistant needs your AI provider key. Add it in AI model settings below. It stays in this browser.";
+    status.textContent = "It runs on your own AI provider. Your key stays in this browser.";
+    greet("Tell me the colour, your size and the day. Connect an AI provider first, then press Send.");
+    const connect = document.getElementById("connect");
+    const settings = document.querySelector("#agent-app .ns-settings");
+    settings.open = false;
+    connect.hidden = false;
+    connect.addEventListener("click", openSettings);
+    // The runtime replaces its "key required" badge once a key is saved.
+    new MutationObserver(() => {
+      if (!document.querySelector("#agent-app .ns-llmbadge.error")) connect.hidden = true;
+    }).observe(document.querySelector("#agent-app .ns-header"), { subtree: true, childList: true, attributes: true });
   } else {
     status.textContent = "The assistant is ready.";
-    const first = document.querySelector("#ns-msgs .ns-msg.bot");
-    if (first) first.textContent = "What are you dressing for? Tell me the colour and the day. I’ll look here, and ask your friends’ closets if you allow it.";
+    greet("What are you dressing for? Tell me the colour and the day. I’ll look here, and ask your friends’ closets if you allow it.");
   }
 } catch (error) {
   status.textContent = "The assistant could not load. You can still look through the rail and borrow from there.";

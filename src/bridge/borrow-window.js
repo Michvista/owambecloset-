@@ -1,6 +1,6 @@
 // The window a friend's assistant opens here, where the visitor makes the request themselves.
 import { CLOSET } from "../js/closet-data.js";
-import { borrowForm, itemFacts, midSentence, sentPanel } from "../js/borrow-form.js";
+import { borrowForm, itemFacts, itemPicture, midSentence, sentPanel } from "../js/borrow-form.js";
 import { el } from "../js/dom.js";
 
 export function askInWindow(item, { from, to }, home) {
@@ -35,8 +35,8 @@ export function askInWindow(item, { from, to }, home) {
       el("h1", { textContent: `Borrow ${CLOSET.owner}’s ${midSentence(item.name)}` }),
       el("p", { textContent: `Your assistant at ${caller.name} opened this window. It never sees the name or note you type here.` }),
       el("div", { className: "asked" },
-        el("img", { src: at(item.image), alt: item.imageAlt, width: 200, height: 300 }),
-        el("div", {}, itemFacts(item))),
+        itemPicture(item, at(item.image)),
+        itemFacts(item)),
       borrowForm({ item, from, to, home, onMade, onCancel }));
     document.body.append(main);
     document.getElementById("borrow-name").focus();

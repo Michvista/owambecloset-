@@ -9,10 +9,10 @@
     "bisi"
   ],
   "theme": {
-    "wall": "#fbd3dc",
-    "ink": "#451021",
-    "accent": "#a31545",
-    "rod": "#3f3a45"
+    "wall": "#ffc21f",
+    "ink": "#2a1040",
+    "accent": "#a60d62",
+    "floor": "#f2a200"
   },
   "items": [
     {
@@ -38,10 +38,16 @@
         "mosque",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#0d8a5b",
-        "pattern": "plain",
-        "trim": "#e0bd5a"
+      "photo": "img/emerald-silk-bubu.webp",
+      "photoAlt": "Emerald silk bubu, drawn by computer",
+      "look": {
+        "shape": "bubu",
+        "weave": "silk",
+        "cloth": "#00996a",
+        "trim": "#ffffff",
+        "cut": {
+          "gold": "#f0c24f"
+        }
       },
       "out": [
         {
@@ -71,10 +77,13 @@
         "traditional wedding",
         "church"
       ],
-      "drawing": {
-        "cloth": "#8fd3b6",
-        "pattern": "lace",
-        "trim": "#e7f7ef"
+      "photo": "img/mint-lace-set.webp",
+      "photoAlt": "Mint lace iro and buba, drawn by computer",
+      "look": {
+        "shape": "iro and buba",
+        "weave": "lace",
+        "cloth": "#6fd9ae",
+        "trim": "#f3fff9"
       },
       "out": []
     },
@@ -99,10 +108,13 @@
         "traditional wedding",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#1d2b57",
-        "pattern": "plain",
-        "trim": "#ccd2e0"
+      "photo": "img/navy-kaftan.webp",
+      "photoAlt": "Navy embroidered kaftan, drawn by computer",
+      "look": {
+        "shape": "kaftan",
+        "weave": "plain",
+        "cloth": "#1c2c66",
+        "trim": "#d5dcf0"
       },
       "out": []
     },
@@ -127,10 +139,13 @@
         "birthday",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#d99a8a",
-        "pattern": "plain",
-        "trim": "#a8685a"
+      "photo": "img/rose-gold-heels.webp",
+      "photoAlt": "Rose gold heels, drawn by computer",
+      "look": {
+        "shape": "shoes",
+        "weave": "satin",
+        "cloth": "#e39a88",
+        "trim": "#ffffff"
       },
       "out": []
     },
@@ -153,10 +168,13 @@
         "traditional wedding",
         "church"
       ],
-      "drawing": {
-        "cloth": "#6a2a6e",
-        "pattern": "stripe",
-        "trim": "#b77ab9"
+      "photo": "img/purple-gele.webp",
+      "photoAlt": "Plum gele, drawn by computer",
+      "look": {
+        "shape": "gele",
+        "weave": "asooke",
+        "cloth": "#7b2a86",
+        "trim": "#e0a3e6"
       },
       "out": []
     },
@@ -179,10 +197,16 @@
         "white wedding",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#f0e8d6",
-        "pattern": "sequin",
-        "trim": "#c9b98f"
+      "photo": "img/ivory-gown.webp",
+      "photoAlt": "Ivory beaded gown, drawn by computer",
+      "look": {
+        "shape": "gown",
+        "weave": "beaded",
+        "cloth": "#efe5cf",
+        "trim": "#ffffff",
+        "cut": {
+          "cut": "aline"
+        }
       },
       "out": []
     },
@@ -208,10 +232,13 @@
         "church",
         "mosque"
       ],
-      "drawing": {
-        "cloth": "#d2601f",
-        "pattern": "adire",
-        "trim": "#fbe3c4"
+      "photo": "img/burnt-orange-bubu.webp",
+      "photoAlt": "Burnt orange adire bubu, drawn by computer",
+      "look": {
+        "shape": "bubu",
+        "weave": "adire",
+        "cloth": "#d4560f",
+        "trim": "#ffe9c9"
       },
       "out": []
     },
@@ -234,10 +261,13 @@
         "owambe",
         "traditional wedding"
       ],
-      "drawing": {
-        "cloth": "#d8a62f",
-        "pattern": "plain",
-        "trim": "#e8674f"
+      "photo": "img/gold-coral-beads.webp",
+      "photoAlt": "Gold and coral beads, drawn by computer",
+      "look": {
+        "shape": "beads",
+        "weave": "plain",
+        "cloth": "#e6ab22",
+        "trim": "#ff6b4a"
       },
       "out": []
     },
@@ -261,10 +291,13 @@
         "traditional wedding",
         "mosque"
       ],
-      "drawing": {
-        "cloth": "#8d929c",
-        "pattern": "plain",
-        "trim": "#dfe3ea"
+      "photo": "img/grey-agbada.webp",
+      "photoAlt": "Grey agbada, three pieces, drawn by computer",
+      "look": {
+        "shape": "agbada",
+        "weave": "brocade",
+        "cloth": "#8b91a0",
+        "trim": "#eef1f7"
       },
       "out": [
         {
@@ -292,10 +325,13 @@
         "birthday",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#c01f33",
-        "pattern": "plain",
-        "trim": "#e6b14a"
+      "photo": "img/red-clutch.webp",
+      "photoAlt": "Red satin clutch, drawn by computer",
+      "look": {
+        "shape": "bag",
+        "weave": "satin",
+        "cloth": "#cc1730",
+        "trim": "#ffffff"
       },
       "out": []
     }

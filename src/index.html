@@ -7,6 +7,7 @@
 <meta name="description" content="Clothes {{owner}} lends to friends. Ask this closet, and your friends' closets, for an outfit.">
 <meta name="theme-color" content="{{wall}}">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme.css">
 <script type="module" src="js/page.js"></script>
@@ -15,40 +16,46 @@
 <body>
 <a class="skip" href="#assistant">Skip to the assistant</a>
 <header class="top">
+  {{sampleNote}}
   <h1>{{name}}</h1>
-  <p>{{welcome}}</p>
-  <a class="button" href="#assistant">Ask for an outfit</a>
 </header>
-{{sampleNote}}
 <main>
   <section id="answer" class="answer" hidden></section>
-  <section class="rail-section" aria-labelledby="rail-title">
-    <div class="rail-head">
-      <h2 id="rail-title">On the rail</h2>
-      <label for="rail-date">on</label>
-      <input type="date" id="rail-date">
-      <p id="rail-count" role="status"></p>
-    </div>
+  <section class="wardrobe" aria-labelledby="rail-title">
+    <h2 id="rail-title" class="unseen">On the rail</h2>
     <div class="rail-scroll" tabindex="0" role="region" aria-label="Clothes on the rail. Scroll sideways for more.">
       <ul id="rail" class="rail"></ul>
+    </div>
+    <div class="floor">
+      <div class="when-here">
+        <label for="rail-date">Show what’s here on</label>
+        <input type="date" id="rail-date">
+        <p id="rail-count" role="status"></p>
+      </div>
+      <form id="quick-ask" class="quick-ask">
+        <label for="quick-text">What do you need to wear?</label>
+        <div><input id="quick-text" maxlength="300" autocomplete="off" placeholder="Emerald green, size 12, for an owambe on Saturday"><button type="submit">Ask</button></div>
+      </form>
     </div>
   </section>
   <div class="ask">
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask for an outfit</h2>
-      <p>Try “Emerald green, size 12, for an owambe on Saturday.” The assistant looks here, then asks you before it contacts {{friends}}.</p>
-      <p id="assistant-status" class="hint" role="status">Connecting the assistant. If this message stays, it could not load, and you can still borrow from the rail.</p>
+      <div class="intro">
+        <h2 id="assistant-heading">Ask three closets at once</h2>
+        <p>The assistant looks on {{owner}}’s rail, then asks you before it contacts {{friends}}.</p>
+        <p id="assistant-status" class="hint" role="status">Connecting the assistant. If this message stays, it could not load, and you can still borrow from the rail.</p>
+        <button type="button" id="connect" class="bright" hidden>Connect an AI provider</button>
+        <p class="hint">Your messages and this closet’s items go to the AI provider you choose. Friends’ closets run on your key too.</p>
+      </div>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div data-ns-slot="chat"></div>
         <div data-ns-slot="settings"></div>
         <div data-ns-slot="agents"></div>
       </div>
-      <p class="hint">Your messages and this closet’s items go to the AI provider you choose. Friends’ closets run on your key too.</p>
     </section>
     <section class="details" aria-labelledby="details-title">
-      <h2 id="details-title">My details</h2>
-      <p>Saved in this browser only.</p>
+      <div class="tag-head"><h2 id="details-title">My details</h2><p>Saved in this browser only.</p></div>
       <form id="details-form">
         <div class="field"><label for="my-name">Name</label><input id="my-name" autocomplete="given-name" maxlength="40" aria-describedby="my-name-hint"><p class="hint" id="my-name-hint">Goes only in request links you send.</p></div>
         <div class="field"><label for="my-size">Size</label><input id="my-size" maxlength="12" autocomplete="off" aria-describedby="my-size-hint"></div>
@@ -59,6 +66,9 @@
       </form>
     </section>
   </div>
+  <nav class="doors" aria-label="Friends’ closets">
+    {{doors}}
+  </nav>
 </main>
 <footer>
   <p><a href="owner.html">I’m {{owner}}</a></p>

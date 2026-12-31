@@ -9,10 +9,10 @@
     "zainab"
   ],
   "theme": {
-    "wall": "#cfe8dc",
-    "ink": "#0f3328",
-    "accent": "#0b6349",
-    "rod": "#8d5a34"
+    "wall": "#ff7440",
+    "ink": "#2b0b16",
+    "accent": "#1d2b9b",
+    "floor": "#ea5520"
   },
   "items": [
     {
@@ -35,10 +35,17 @@
         "white wedding",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#0b7a4f",
-        "pattern": "sequin",
-        "trim": "#7fe0b6"
+      "photo": "img/emerald-sequin-gown.webp",
+      "photoAlt": "Emerald sequin gown, drawn by computer",
+      "look": {
+        "shape": "gown",
+        "weave": "sequin",
+        "cloth": "#00895a",
+        "trim": "#d6ffe9",
+        "cut": {
+          "cut": "mermaid",
+          "sleeves": "long"
+        }
       },
       "out": []
     },
@@ -63,10 +70,13 @@
         "owambe",
         "traditional wedding"
       ],
-      "drawing": {
-        "cloth": "#0f7f86",
-        "pattern": "stripe",
-        "trim": "#d8b04a"
+      "photo": "img/teal-aso-oke-set.webp",
+      "photoAlt": "Teal aso oke iro and buba, drawn by computer",
+      "look": {
+        "shape": "iro and buba",
+        "weave": "asooke",
+        "cloth": "#0a8d95",
+        "trim": "#efc04a"
       },
       "out": [
         {
@@ -94,10 +104,13 @@
         "traditional wedding",
         "church"
       ],
-      "drawing": {
-        "cloth": "#d9ab3c",
-        "pattern": "stripe",
-        "trim": "#f3dc96"
+      "photo": "img/gold-gele.webp",
+      "photoAlt": "Gold gele, drawn by computer",
+      "look": {
+        "shape": "gele",
+        "weave": "asooke",
+        "cloth": "#eeb52f",
+        "trim": "#fff0b8"
       },
       "out": []
     },
@@ -121,10 +134,13 @@
         "church",
         "birthday"
       ],
-      "drawing": {
-        "cloth": "#6d7a2b",
-        "pattern": "ankara",
-        "trim": "#f0c93f"
+      "photo": "img/olive-ankara-set.webp",
+      "photoAlt": "Olive ankara skirt and blouse, drawn by computer",
+      "look": {
+        "shape": "skirt and blouse",
+        "weave": "ankara",
+        "cloth": "#7d9126",
+        "trim": "#ffd23f"
       },
       "out": []
     },
@@ -149,10 +165,13 @@
         "white wedding",
         "mosque"
       ],
-      "drawing": {
-        "cloth": "#f4f2ea",
-        "pattern": "plain",
-        "trim": "#b8b19c"
+      "photo": "img/white-agbada.webp",
+      "photoAlt": "White agbada, three pieces, drawn by computer",
+      "look": {
+        "shape": "agbada",
+        "weave": "brocade",
+        "cloth": "#f7f4ea",
+        "trim": "#c9a24a"
       },
       "out": []
     },
@@ -175,10 +194,13 @@
         "owambe",
         "traditional wedding"
       ],
-      "drawing": {
-        "cloth": "#6d1a2c",
-        "pattern": "plain",
-        "trim": "#c79a4a"
+      "photo": "img/maroon-fila.webp",
+      "photoAlt": "Maroon velvet fila, drawn by computer",
+      "look": {
+        "shape": "fila",
+        "weave": "velvet",
+        "cloth": "#8a1734",
+        "trim": "#e3b355"
       },
       "out": []
     },
@@ -202,10 +224,17 @@
         "church",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#f5a98a",
-        "pattern": "lace",
-        "trim": "#fbd8c8"
+      "photo": "img/peach-lace-gown.webp",
+      "photoAlt": "Peach lace gown, drawn by computer",
+      "look": {
+        "shape": "gown",
+        "weave": "lace",
+        "cloth": "#ff9c78",
+        "trim": "#fff0e4",
+        "cut": {
+          "cut": "aline",
+          "sleeves": "cap"
+        }
       },
       "out": []
     },
@@ -230,10 +259,13 @@
         "white wedding",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#12805a",
-        "pattern": "sequin",
-        "trim": "#d8b04a"
+      "photo": "img/green-beaded-clutch.webp",
+      "photoAlt": "Green beaded clutch, drawn by computer",
+      "look": {
+        "shape": "bag",
+        "weave": "sequin",
+        "cloth": "#0b8f5f",
+        "trim": "#ffe08a"
       },
       "out": []
     },
@@ -260,10 +292,16 @@
         "church",
         "dinner"
       ],
-      "drawing": {
-        "cloth": "#2447b8",
-        "pattern": "plain",
-        "trim": "#e3c25d"
+      "photo": "img/royal-blue-bubu.webp",
+      "photoAlt": "Royal blue silk bubu, drawn by computer",
+      "look": {
+        "shape": "bubu",
+        "weave": "silk",
+        "cloth": "#1c46d8",
+        "trim": "#ffffff",
+        "cut": {
+          "gold": "#f0c24f"
+        }
       },
       "out": []
     }

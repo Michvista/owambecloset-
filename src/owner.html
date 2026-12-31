@@ -13,12 +13,11 @@
 <script type="module" src="js/owner.js"></script>
 </head>
 <body>
-<header class="top">
+<header class="top small">
+  {{sampleNote}}
   <h1>{{name}}</h1>
-  <p>For {{owner}}. Open a request link here to say yes or no.</p>
-  <a class="button" href="./">See the rail</a>
+  <p>For {{owner}}. Open a request link here to say yes or no. <a href="./">See the rail</a></p>
 </header>
-{{sampleNote}}
 <main class="owner">
   <section id="request" class="answer" hidden></section>
   <section aria-labelledby="loans-title">

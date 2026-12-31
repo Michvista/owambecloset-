@@ -184,6 +184,24 @@ try {
   assert.match(await turn.report(), /not lent until Ada says yes/);
   step("a request from this closet asks first, and a no makes nothing");
 
+  const newcomer = await (await visitor()).newPage();
+  await newcomer.goto(ada.origin);
+  await newcomer.locator("#ns-key").waitFor({ state: "attached" });
+  if (!await newcomer.locator("#ns-key").isVisible()) await newcomer.getByText("AI model settings").first().click();
+  await newcomer.fill("#ns-key", "otk_v1_us_scripted_not_a_real_key");
+  await newcomer.click("#ns-apply");
+  await newcomer.getByText("What are you dressing for?").waitFor();
+  turn = await ask(newcomer, `Mine gold-clutch ${friday} ${sunday}`);
+  await newcomer.locator("#confirm-name").waitFor();
+  await newcomer.getByRole("button", { name: "Make my request" }).click();
+  await newcomer.getByText("Add your name, so Ada knows").waitFor();
+  await newcomer.fill("#confirm-name", "Ngozi");
+  await newcomer.getByRole("button", { name: "Make my request" }).click();
+  await newcomer.getByRole("heading", { name: "Now send it to Ada" }).waitFor();
+  assert.equal(await newcomer.inputValue("#my-name"), "Ngozi");
+  assert.ok(!JSON.stringify(model.calls).includes("Ngozi"));
+  step("a visitor with no name saved is asked for it in the dialog, not in the chat");
+
   const phone = await (await visitor({ viewport: { width: 375, height: 760 } })).newPage();
   for (const site of [ada, bisi]) {
     await phone.goto(site.origin);

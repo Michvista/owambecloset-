@@ -1,9 +1,9 @@
 // What the assistant can do on this page. Friends' assistants use bridge/bridge-actions.js.
 import { CLOSET } from "./js/closet-data.js";
-import { openCloset } from "./js/calendar.js";
+import { lastSeenCloset } from "./js/calendar.js";
 import { makeRequest } from "./js/borrow-form.js";
 import { addDays, today, weekday } from "./js/dates.js";
-import { myDetails } from "./js/my-details.js";
+import { myDetails, saveMyDetails } from "./js/my-details.js";
 import { Page } from "./js/page.js";
 import { checkDatesAction, REQUEST_SCHEMA, searchAction } from "./shared-reads.js";
 
@@ -54,13 +54,22 @@ const requestBorrow = {
   },
 };
 
-/** Details for the confirmation dialog in site.js, from the same rules. */
+/**
+ * Details for the confirmation dialog in site.js. It uses the calendar already on the page and
+ * sends nothing, because the visitor hasn't agreed yet. makeRequest reads it again after.
+ */
 export async function reviewBorrow(args) {
-  const closet = await openCloset();
+  const closet = await lastSeenCloset();
   const problem = closet.problem(args);
   if (problem) return { refusal: problem.reason };
-  if (!myDetails().name) return { refusal: "Add your name under My details on this page first, so the owner knows who is asking." };
   return { Item: closet.item(args.itemId).name, Collect: args.from, "Bring back": args.to, From: CLOSET.owner };
+}
+
+export const needsName = () => !myDetails().name;
+
+export function saveName(name) {
+  saveMyDetails({ ...myDetails(), name });
+  Page.showDetails();
 }
 
 export function registerActions(actions) {

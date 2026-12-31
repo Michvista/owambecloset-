@@ -4,8 +4,20 @@ import { CLOSET } from "./closet-data.js";
 
 const URL_ = new URL("../api/calendar", import.meta.url).href;
 
+let latest = null;
+
+/** The calendar as last read, for a question that must send nothing before it is answered. */
+export async function lastSeenCloset() {
+  return latest || openCloset();
+}
+
 /** The closet with today's calendar. A new read each time, since friends borrow all day. */
 export async function openCloset() {
+  latest = await readCloset();
+  return latest;
+}
+
+async function readCloset() {
   try {
     const response = await fetch(URL_, { cache: "no-store" });
     // A plain static host has no calendar, so the closet file is all there is.

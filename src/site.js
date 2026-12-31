@@ -1,8 +1,8 @@
 // Starts the assistant in this page. Adapted from the agentify-website skill's site.js.
 import { CLOSET } from "./js/closet-data.js";
-import { el } from "./js/dom.js";
+import { el, field, showError } from "./js/dom.js";
 import { readable } from "./js/dates.js";
-import { reviewBorrow } from "./site-actions.js";
+import { needsName, reviewBorrow, saveName } from "./site-actions.js";
 
 const DIALOGS = {
   request_borrow: {
@@ -23,15 +23,25 @@ function confirmDialog(words, details, item) {
   return new Promise((resolve) => {
     const confirm = el("button", { type: "button", textContent: words.confirm });
     const decline = el("button", { type: "button", className: "quiet", textContent: words.decline });
+    const name = needsName() && el("input", { id: "confirm-name", maxLength: 40, autocomplete: "given-name" });
     const facts = Object.entries(details).flatMap(([label, value]) => [el("dt", { textContent: label }), el("dd", { textContent: value })]);
     const dialog = el("dialog", { className: "item one", attrs: { "aria-labelledby": "confirm-title" } }, el("div", {},
       el("h2", { id: "confirm-title", textContent: words.title, tabIndex: -1, autofocus: true }),
       el("p", { textContent: words.sentence }),
       el("dl", { className: "facts" }, ...facts),
+      name && field("Your name", name, `Only ${CLOSET.owner} sees this, in the link you send.`),
       el("details", {}, el("summary", { textContent: "Technical details" }),
         el("pre", { textContent: `${item.action} on ${item.origin}\n${JSON.stringify(item.arguments, null, 2)}` })),
       el("div", { className: "actions" }, confirm, decline)));
-    confirm.addEventListener("click", () => dialog.close("confirm"));
+    confirm.addEventListener("click", () => {
+      if (name && !name.value.trim()) {
+        showError(name, `Add your name, so ${CLOSET.owner} knows who is asking.`);
+        name.focus();
+        return;
+      }
+      if (name) saveName(name.value);
+      dialog.close("confirm");
+    });
     decline.addEventListener("click", () => dialog.close("decline"));
     dialog.addEventListener("close", () => {
       dialog.remove();

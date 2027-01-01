@@ -1,7 +1,7 @@
 // The closet page: the clothes, one item's dialog, the visitor's details and answers from friends.
 import { CLOSET } from "./closet-data.js";
 import { openCloset } from "./calendar.js";
-import { STANDS, cleanSize } from "./closet.js";
+import { cleanSize } from "./closet.js";
 import { borrowForm, itemFacts, itemPicture, midSentence, sentPanel } from "./borrow-form.js";
 import { addDays, readable, today } from "./dates.js";
 import { el } from "./dom.js";
@@ -43,21 +43,16 @@ export class Page {
     const size = $("rail-size").value;
     const items = CLOSET.items.filter((item) => !size || item.fits.some((fit) => fit === "one size" || cleanSize(fit) === cleanSize(size)));
     let free = 0;
-    // Small things take two places when that fills the last row of four.
-    let spare = (4 - (items.length % 4)) % 4;
     const shown = items.map((item) => {
       const clash = closet.clash(item.id, date);
       if (!clash) free += 1;
-      const small = STANDS.includes(item.type);
-      const wide = small && spare > 0;
-      if (wide) spare -= 1;
-      const button = el("button", { type: "button", className: ["piece", !item.drawn && "photo", clash && "out"].filter(Boolean).join(" "), data: { item: item.id } },
-        el("span", { className: "place" }, el("img", { src: item.image, alt: "", width: 600, height: 800, decoding: "async" }),
+      const button = el("button", { type: "button", className: clash ? "piece out" : "piece", data: { item: item.id } },
+        el("span", { className: "place" }, el("img", { src: item.image, alt: "", width: 900, height: 1125, loading: "lazy", decoding: "async" }),
           clash && el("span", { className: "back", textContent: `Out, back ${readable(addDays(clash.to, 1))}` })),
         el("span", { className: "label" }, el("span", { className: "name", textContent: item.name }), el("span", { className: "fits", textContent: fits(item) })));
       if (item.ground) button.style.setProperty("--ground", item.ground);
       button.addEventListener("click", () => Page.openItem(item.id));
-      return el("li", { className: wide ? "wide" : "" }, button);
+      return el("li", {}, button);
     });
     $("rail").replaceChildren(...shown);
     $("rail-count").textContent = closet.calendarRead

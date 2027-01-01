@@ -9,10 +9,9 @@
     "zainab"
   ],
   "theme": {
-    "wall": "#ff8fb8",
-    "ink": "#160d22",
-    "accent": "#1f35a6",
-    "floor": "#2745c9"
+    "wall": "#f28a63",
+    "ink": "#2b0616",
+    "accent": "#1d3a78"
   },
   "items": [
     {
@@ -35,8 +34,8 @@
         "white wedding",
         "dinner"
       ],
-      "photo": "img/emerald-sequin-gown.svg",
-      "photoAlt": "Emerald sequin gown, in a drawing",
+      "photo": "img/emerald-sequin-gown.webp",
+      "photoAlt": "Emerald sequin gown, as a 3D model",
       "look": {
         "shape": "gown",
         "weave": "sequin",
@@ -46,7 +45,7 @@
           "cut": "mermaid",
           "sleeves": "long"
         },
-        "ground": "#f3e3c8"
+        "ground": "#ffb9a8"
       },
       "out": []
     },
@@ -71,14 +70,14 @@
         "owambe",
         "traditional wedding"
       ],
-      "photo": "img/teal-aso-oke-set.svg",
-      "photoAlt": "Teal aso oke iro and buba, in a drawing",
+      "photo": "img/teal-aso-oke-set.webp",
+      "photoAlt": "Teal aso oke iro and buba, as a 3D model",
       "look": {
         "shape": "iro and buba",
         "weave": "asooke",
         "cloth": "#0a8d95",
         "trim": "#efc04a",
-        "ground": "#ffb400"
+        "ground": "#ffc83d"
       },
       "out": [
         {
@@ -106,14 +105,14 @@
         "traditional wedding",
         "church"
       ],
-      "photo": "img/gold-gele.svg",
-      "photoAlt": "Gold gele, in a drawing",
+      "photo": "img/gold-gele.webp",
+      "photoAlt": "Gold gele, as a 3D model",
       "look": {
         "shape": "gele",
         "weave": "asooke",
         "cloth": "#eeb52f",
         "trim": "#fff0b8",
-        "ground": "#ff8fb8"
+        "ground": "#5a2a6b"
       },
       "out": []
     },
@@ -137,14 +136,14 @@
         "church",
         "birthday"
       ],
-      "photo": "img/olive-ankara-set.svg",
-      "photoAlt": "Olive ankara skirt and blouse, in a drawing",
+      "photo": "img/olive-ankara-set.webp",
+      "photoAlt": "Olive ankara skirt and blouse, as a 3D model",
       "look": {
         "shape": "skirt and blouse",
         "weave": "ankara",
         "cloth": "#7d9126",
         "trim": "#ffd23f",
-        "ground": "#2745c9"
+        "ground": "#1d3a78"
       },
       "out": []
     },
@@ -169,14 +168,14 @@
         "white wedding",
         "mosque"
       ],
-      "photo": "img/white-agbada.svg",
-      "photoAlt": "White agbada, three pieces, in a drawing",
+      "photo": "img/white-agbada.webp",
+      "photoAlt": "White agbada, three pieces, as a 3D model",
       "look": {
         "shape": "agbada",
         "weave": "brocade",
         "cloth": "#f7f4ea",
         "trim": "#c9a24a",
-        "ground": "#5b1a49"
+        "ground": "#1f6f54"
       },
       "out": []
     },
@@ -199,14 +198,14 @@
         "owambe",
         "traditional wedding"
       ],
-      "photo": "img/maroon-fila.svg",
-      "photoAlt": "Maroon velvet fila, in a drawing",
+      "photo": "img/maroon-fila.webp",
+      "photoAlt": "Maroon velvet fila, as a 3D model",
       "look": {
         "shape": "fila",
         "weave": "velvet",
         "cloth": "#8a1734",
         "trim": "#e3b355",
-        "ground": "#bfe3ff"
+        "ground": "#8ed0f0"
       },
       "out": []
     },
@@ -230,8 +229,8 @@
         "church",
         "dinner"
       ],
-      "photo": "img/peach-lace-gown.svg",
-      "photoAlt": "Peach lace gown, in a drawing",
+      "photo": "img/peach-lace-gown.webp",
+      "photoAlt": "Peach lace gown, as a 3D model",
       "look": {
         "shape": "gown",
         "weave": "lace",
@@ -241,7 +240,7 @@
           "cut": "aline",
           "sleeves": "cap"
         },
-        "ground": "#0b6b4f"
+        "ground": "#5a2a6b"
       },
       "out": []
     },
@@ -266,14 +265,14 @@
         "white wedding",
         "dinner"
       ],
-      "photo": "img/green-beaded-clutch.svg",
-      "photoAlt": "Green beaded clutch, in a drawing",
+      "photo": "img/green-beaded-clutch.webp",
+      "photoAlt": "Green beaded clutch, as a 3D model",
       "look": {
         "shape": "bag",
         "weave": "sequin",
         "cloth": "#0b8f5f",
         "trim": "#ffe08a",
-        "ground": "#e8472b"
+        "ground": "#f2604a"
       },
       "out": []
     },
@@ -300,8 +299,8 @@
         "church",
         "dinner"
       ],
-      "photo": "img/royal-blue-bubu.svg",
-      "photoAlt": "Royal blue silk bubu, in a drawing",
+      "photo": "img/royal-blue-bubu.webp",
+      "photoAlt": "Royal blue silk bubu, as a 3D model",
       "look": {
         "shape": "bubu",
         "weave": "silk",
@@ -310,9 +309,10 @@
         "cut": {
           "gold": "#f0c24f"
         },
-        "ground": "#bfe3ff"
+        "ground": "#ffc83d"
       },
       "out": []
     }
-  ]
+  ],
+  "rail": "img/rail.webp"
 }

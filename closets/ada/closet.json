@@ -9,10 +9,9 @@
     "zainab"
   ],
   "theme": {
-    "wall": "#ffb400",
-    "ink": "#1d0c16",
-    "accent": "#a3123f",
-    "floor": "#e8472b"
+    "wall": "#33a893",
+    "ink": "#2b0616",
+    "accent": "#8a1440"
   },
   "items": [
     {
@@ -35,8 +34,8 @@
         "white wedding",
         "dinner"
       ],
-      "photo": "img/burgundy-velvet-gown.svg",
-      "photoAlt": "Burgundy velvet gown, in a drawing",
+      "photo": "img/burgundy-velvet-gown.webp",
+      "photoAlt": "Burgundy velvet gown, as a 3D model",
       "look": {
         "shape": "gown",
         "weave": "velvet",
@@ -47,7 +46,7 @@
           "sleeves": "long",
           "belt": "#d3a848"
         },
-        "ground": "#ff8fb8"
+        "ground": "#ffb9a8"
       },
       "out": []
     },
@@ -73,14 +72,14 @@
         "traditional wedding",
         "church"
       ],
-      "photo": "img/lilac-lace-iro-buba.svg",
-      "photoAlt": "Lilac lace iro and buba, in a drawing",
+      "photo": "img/lilac-lace-iro-buba.webp",
+      "photoAlt": "Lilac lace iro and buba, as a 3D model",
       "look": {
         "shape": "iro and buba",
         "weave": "lace",
         "cloth": "#a77fe0",
         "trim": "#efe6ff",
-        "ground": "#0b6b4f"
+        "ground": "#1f6f54"
       },
       "out": [
         {
@@ -109,14 +108,14 @@
         "traditional wedding",
         "church"
       ],
-      "photo": "img/coral-aso-oke-gele.svg",
-      "photoAlt": "Coral aso oke gele, in a drawing",
+      "photo": "img/coral-aso-oke-gele.webp",
+      "photoAlt": "Coral aso oke gele, as a 3D model",
       "look": {
         "shape": "gele",
         "weave": "asooke",
         "cloth": "#ff5f45",
         "trim": "#f5c75a",
-        "ground": "#f3e3c8"
+        "ground": "#8ed0f0"
       },
       "out": []
     },
@@ -140,8 +139,8 @@
         "birthday",
         "dinner"
       ],
-      "photo": "img/black-sequin-gown.svg",
-      "photoAlt": "Black sequin gown, in a drawing",
+      "photo": "img/black-sequin-gown.webp",
+      "photoAlt": "Black sequin gown, as a 3D model",
       "look": {
         "shape": "gown",
         "weave": "sequin",
@@ -150,7 +149,7 @@
         "cut": {
           "cut": "mermaid"
         },
-        "ground": "#ffb400"
+        "ground": "#f2604a"
       },
       "out": []
     },
@@ -175,14 +174,14 @@
         "birthday",
         "dinner"
       ],
-      "photo": "img/gold-clutch.svg",
-      "photoAlt": "Gold clutch, in a drawing",
+      "photo": "img/gold-clutch.webp",
+      "photoAlt": "Gold clutch, as a 3D model",
       "look": {
         "shape": "bag",
         "weave": "metallic",
         "cloth": "#d9a227",
         "trim": "#ffffff",
-        "ground": "#e8472b"
+        "ground": "#5a2a6b"
       },
       "out": []
     },
@@ -209,14 +208,14 @@
         "church",
         "dinner"
       ],
-      "photo": "img/adire-bubu.svg",
-      "photoAlt": "Indigo adire bubu, in a drawing",
+      "photo": "img/adire-bubu.webp",
+      "photoAlt": "Indigo adire bubu, as a 3D model",
       "look": {
         "shape": "bubu",
         "weave": "adire",
         "cloth": "#1b2f8f",
         "trim": "#dfe6ff",
-        "ground": "#bfe3ff"
+        "ground": "#ffc83d"
       },
       "out": []
     },
@@ -239,14 +238,14 @@
         "owambe",
         "traditional wedding"
       ],
-      "photo": "img/wine-coral-beads.svg",
-      "photoAlt": "Wine coral beads, in a drawing",
+      "photo": "img/wine-coral-beads.webp",
+      "photoAlt": "Wine coral beads, as a 3D model",
       "look": {
         "shape": "beads",
         "weave": "plain",
         "cloth": "#b01e2a",
         "trim": "#e2b13c",
-        "ground": "#5b1a49"
+        "ground": "#ffb9a8"
       },
       "out": []
     },
@@ -271,14 +270,14 @@
         "church",
         "white wedding"
       ],
-      "photo": "img/fuchsia-ankara-set.svg",
-      "photoAlt": "Fuchsia ankara skirt and blouse, in a drawing",
+      "photo": "img/fuchsia-ankara-set.webp",
+      "photoAlt": "Fuchsia ankara skirt and blouse, as a 3D model",
       "look": {
         "shape": "skirt and blouse",
         "weave": "ankara",
         "cloth": "#e01884",
         "trim": "#ffb01f",
-        "ground": "#2745c9"
+        "ground": "#8ed0f0"
       },
       "out": []
     },
@@ -303,14 +302,14 @@
         "birthday",
         "dinner"
       ],
-      "photo": "img/silver-block-heels.svg",
-      "photoAlt": "Silver block heels, in a drawing",
+      "photo": "img/silver-block-heels.webp",
+      "photoAlt": "Silver block heels, as a 3D model",
       "look": {
         "shape": "shoes",
         "weave": "metallic",
         "cloth": "#c3c8d4",
         "trim": "#ffffff",
-        "ground": "#ff8fb8"
+        "ground": "#f2604a"
       },
       "out": []
     },
@@ -334,14 +333,14 @@
         "dinner",
         "birthday"
       ],
-      "photo": "img/champagne-wrap-gown.svg",
-      "photoAlt": "Champagne satin wrap gown, in a drawing",
+      "photo": "img/champagne-wrap-gown.webp",
+      "photoAlt": "Champagne satin wrap gown, as a 3D model",
       "look": {
         "shape": "wrap gown",
         "weave": "satin",
         "cloth": "#e8c48c",
         "trim": "#ffffff",
-        "ground": "#0b6b4f"
+        "ground": "#1f6f54"
       },
       "out": [
         {
@@ -350,5 +349,6 @@
         }
       ]
     }
-  ]
+  ],
+  "rail": "img/rail.webp"
 }

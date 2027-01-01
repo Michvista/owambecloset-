@@ -12,7 +12,7 @@ export const midSentence = (name) => name[0].toLowerCase() + name.slice(1);
 
 /** The item on a backdrop in its own colour. The bridge window passes a full address for the image. */
 export function itemPicture(item, src = item.image) {
-  const wall = el("div", { className: item.drawn ? "wall" : "wall photo" }, el("img", { src, alt: item.imageAlt }));
+  const wall = el("div", { className: "wall" }, el("img", { src, alt: item.imageAlt }));
   if (item.ground) wall.style.setProperty("--ground", item.ground);
   return wall;
 }

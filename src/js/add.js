@@ -45,7 +45,7 @@ const inputs = {
 };
 const occasions = OCCASIONS.map((name) => el("input", { type: "checkbox", value: name, checked: name === "owambe" }));
 
-const preview = el("div", { className: "wall photo", hidden: true });
+const preview = el("div", { className: "wall", hidden: true });
 $("photo-field").append(preview, field("Photo", inputs.photo, "On a hanger or a bed, in daylight. No people or faces unless they agree."));
 $("words").append(
   field("What is it?", inputs.name), field("Kind", inputs.type),

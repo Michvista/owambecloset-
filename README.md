@@ -10,7 +10,7 @@ Built for the Cognizant Open Agentic Web challenge, on its
 [browser runtime](https://github.com/cognizant-ai-labs/agentic-web).
 
 **The three closets here are samples.** Ada, Bisi, Zainab and their clothes are made up, the
-pictures are drawings made by code (`npm run draw`), and each site says so at the top.
+pictures are 3D models made by code (`npm run draw`), and each site says so above the clothes.
 
 ## What happens
 
@@ -99,7 +99,7 @@ A closet also runs on any static host. Build it with
    are real.
 2. To add a piece, open `add.html` on your closet, choose a photo and fill in the form. It makes the photo smaller,
    takes out where it was taken, checks everything, and gives you the lines to paste. Nothing leaves your device.
-   By hand, put the photo in `img/` and leave out `look`, which only the drawn samples have.
+   By hand, put the photo in `img/` and leave out `look`, which only the modelled samples have.
 3. List your friends' closet folders in `friends`, and have them list yours. Both sides must agree.
 4. Add its address to `closets/origins.json`.
 
@@ -115,4 +115,5 @@ The build checks the file and says what to fix. Sizes, occasions, item types and
 - `api/` and `lib/` are the owner's calendar
 - `vendor/agentify-website/` is the official runtime and build tools, unchanged (Apache 2.0)
 
-The font is Archivo, under the Open Font License. Its licence is in `src/fonts/`.
+The fonts are Gloock and Instrument Sans, under the Open Font License. Their licences are in
+`src/fonts/`.

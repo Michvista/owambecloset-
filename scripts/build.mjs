@@ -47,8 +47,10 @@ export function closetProblems(closet) {
   return problems;
 }
 
-function originOf(id, origins, mode) {
+function originOf(id, origins, mode, { own = false } = {}) {
   let origin = origins[mode]?.[id];
+  // Vercel knows the address of the project it is building. A friend's address still has to be written down.
+  if (!origin && own && mode === "live" && process.env.VERCEL_PROJECT_PRODUCTION_URL) origin = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   if (!origin) throw new Error(`closets/origins.json has no ${mode} address for "${id}".`);
   origin = new URL(origin).origin;
   if (mode === "live" && !origin.startsWith("https://")) throw new Error(`The live address for "${id}" must start with https://.`);
@@ -80,7 +82,7 @@ export async function build({ id, mode, out }) {
   const problems = closetProblems(closet);
   if (problems.length) throw new Error(`closets/${id}/closet.json needs fixing:\n- ${problems.join("\n- ")}`);
   const origins = await readJson("closets/origins.json");
-  const origin = originOf(id, origins, mode);
+  const origin = originOf(id, origins, mode, { own: true });
   const network = networkName(id);
   const friends = await Promise.all(closet.friends.map(async (friend) => {
     const { name, owner, area, theme, rail, items } = await readJson(`closets/${friend}/closet.json`);
@@ -116,20 +118,22 @@ export async function build({ id, mode, out }) {
   const { wall, ink, accent } = closet.theme;
   await writeFile(path.join(out, "theme.css"), `:root { --wall: ${wall}; --ink: ${ink}; --accent: ${accent}; }\n`);
 
-  const names = friends.map((friend) => friend.name).join(" or ");
+  const names = friends.map((friend) => friend.name).join(" or ") || "any friend’s closet";
   const page = {
     id, name: escapeHtml(closet.name), owner: escapeHtml(closet.owner), welcome: escapeHtml(closet.welcome), friends: escapeHtml(names), bothFriends: escapeHtml(friends.map((friend) => friend.name).join(" and ")), wall, network, source: SOURCE,
+    // A closet that has just started has no friends yet.
+    alone: friends.length ? "" : "hidden", together: friends.length ? `Ask ${["", "two", "three", "four", "five"][friends.length] ?? friends.length + 1} closets at once` : "Ask this closet",
     lineup: await lineup({ ...closet, id }, items, out),
     doors: friends.map((friend, at) => `<a class="door" href="${friend.origin}/" style="--wall: ${friend.theme.wall}"><span class="peek">${peeks[at].join("")}</span><strong>${escapeHtml(friend.name)}</strong><span>${escapeHtml(friend.area)}</span></a>`).join("\n    "),
     sampleNote: closet.sample ? `<p class="sample">Sample closet. ${escapeHtml(closet.owner)} and these clothes are made up, and the pictures are 3D models.</p>` : "",
   };
-  for (const file of ["index.html", "owner.html", "add.html"]) await writeFile(path.join(out, file), fill(await readFile(path.join(ROOT, "src", file), "utf8"), page));
+  for (const file of ["index.html", "owner.html", "add.html", "start.html"]) await writeFile(path.join(out, file), fill(await readFile(path.join(ROOT, "src", file), "utf8"), page));
 
   const hocon = fill(await readFile(path.join(ROOT, "src/network.hocon"), "utf8"), {
     name: closet.name,
     network,
-    friends: friends.map((friend) => friend.name).join(" and "),
-    friendTools: friends.map((friend) => new URL(friend.url).pathname.slice(1)).join(" and "),
+    friends: friends.map((friend) => friend.name).join(" and ") || "none yet",
+    friendTools: friends.map((friend) => new URL(friend.url).pathname.slice(1)).join(" and ") || "no friend’s closet yet, so say so",
     linkLabels: JSON.stringify(Object.fromEntries(friends.map((friend) => [friend.url, friend.name]))),
     askerTools: JSON.stringify(["website_read_my_details", ...urls]),
   });

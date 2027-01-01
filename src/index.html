@@ -18,7 +18,7 @@
 <header class="hero">
   <div class="bar">
     <a class="mark" href="./">{{name}}</a>
-    <nav aria-label="Main"><a href="#clothes">Clothes</a><a href="#friends">Friends’ closets</a><a href="owner.html">I’m {{owner}}</a></nav>
+    <nav aria-label="Main"><a href="#clothes">Clothes</a><a href="#friends" {{alone}}>Friends’ closets</a><a href="owner.html">I’m {{owner}}</a></nav>
   </div>
   <h1>What are you wearing on Saturday?</h1>
   {{lineup}}
@@ -26,7 +26,7 @@
 <form id="quick-ask" class="quick-ask" aria-label="Ask the assistant">
   <label for="quick-text">Ask {{name}}</label>
   <div class="box"><input id="quick-text" maxlength="300" autocomplete="off" placeholder="Emerald green, size 12, on Saturday"><button type="submit">Ask</button></div>
-  <p>The assistant looks here first. If you allow it, it asks {{bothFriends}} too.</p>
+  <p {{alone}}>The assistant looks here first. If you allow it, it asks {{bothFriends}} too.</p>
 </form>
 <main>
   <section id="answer" class="answer" hidden></section>
@@ -42,7 +42,7 @@
     </div>
     <ul id="rail" class="rail"></ul>
   </section>
-  <section id="friends" class="friends" aria-labelledby="friends-title">
+  <section id="friends" {{alone}} class="friends" aria-labelledby="friends-title">
     <h2 id="friends-title">Friends’ closets</h2>
     <div class="doors">
     {{doors}}
@@ -51,7 +51,7 @@
   <div class="ask">
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
       <div class="intro">
-        <h2 id="assistant-heading">Ask three closets at once</h2>
+        <h2 id="assistant-heading">{{together}}</h2>
         <p>The assistant looks in {{owner}}’s closet, then asks you before it contacts {{friends}}.</p>
         <p id="assistant-status" class="hint" role="status">Connecting the assistant. If this message stays, it could not load, and you can still borrow anything above.</p>
         <button type="button" id="connect" class="bright" hidden>Connect an AI provider</button>
@@ -78,7 +78,7 @@
   </div>
 </main>
 <footer>
-  <p>This closet runs on its own. <a href="{{network}}.network.json">Read its agents’ instructions</a>, or <a href="{{source}}">host your own closet</a>.</p>
+  <p>This closet runs on its own. <a href="{{network}}.network.json">Read its agents’ instructions</a>, or <a href="start.html">start a closet of your own</a>.</p>
 </footer>
 </body>
 </html>

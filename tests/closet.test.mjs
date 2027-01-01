@@ -6,6 +6,7 @@ import { closetProblems } from "../scripts/build.mjs";
 import { Closet } from "../src/js/closet.js";
 import { colourMatch } from "../src/js/colours.js";
 import { addDays, isDate, today } from "../src/js/dates.js";
+import { newId } from "../src/js/piece-form.js";
 import { answerLink, newReference, readAnswer, readRequest, requestLink } from "../src/js/links.js";
 
 const load = async (id) => ({ ...JSON.parse(await readFile(new URL(`../closets/${id}/closet.json`, import.meta.url), "utf8")), id });
@@ -156,4 +157,12 @@ test("dates", () => {
   assert.ok(isDate("2028-02-29"));
   for (const bad of ["2027-02-29", "2027-1-9", "", null]) assert.equal(isDate(bad), false);
   assert.equal(today(new Date("2027-01-08T23:30:00Z")), "2027-01-09", "Lagos is an hour ahead of UTC");
+});
+
+test("a new piece gets an id the build takes, whatever its name", () => {
+  assert.equal(newId("Green sequin gown"), "green-sequin-gown");
+  assert.equal(newId("Gèlè, Àṣọ-òkè"), "gele-aso-oke");
+  assert.equal(newId("Mum’s wrapper", ["mums-wrapper"]), "mums-wrapper-2");
+  assert.equal(newId("!!!"), "piece");
+  for (const name of ["x".repeat(80), `${"a".repeat(49)} bc`]) assert.match(newId(name), /^[a-z0-9]+(-[a-z0-9]+)*$/);
 });

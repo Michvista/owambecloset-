@@ -95,13 +95,15 @@ A closet also runs on any static host. Build it with
 
 ## Host your own closet
 
-1. Copy a folder in `closets/` and edit its `closet.json`. Set `sample` to `false` once the clothes
-   are real.
+1. Open `start.html` on any closet. Name yours, pick a colour, add your clothes, and save a .zip. It is made in
+   your browser, and nothing is sent anywhere. Fork this project and put the folder from the .zip in `closets/`.
+   By hand, copy a folder that is there, edit its `closet.json`, and set `sample` to `false`.
 2. To add a piece, open `add.html` on your closet, choose a photo and fill in the form. It makes the photo smaller,
    takes out where it was taken, checks everything, and gives you the lines to paste. Nothing leaves your device.
    By hand, put the photo in `img/` and leave out `look`, which only the modelled samples have.
 3. List your friends' closet folders in `friends`, and have them list yours. Both sides must agree.
-4. Add its address to `closets/origins.json`.
+4. Add its address to `closets/origins.json`, so that friends' closets can find it. On Vercel a closet with no
+   friends yet finds its own address.
 
 The build checks the file and says what to fix. Sizes, occasions, item types and lend rules are in
 `src/js/closet.js`.
@@ -110,6 +112,7 @@ The build checks the file and says what to fix. Sizes, occasions, item types and
 
 - `closets/` holds each closet's clothes and colours
 - `src/` is the site. `src/js/closet.js` has every rule about matching and dates
+- `src/js/piece-form.js`, `src/js/start.js` and `src/js/zip.js` make a new closet in the browser
 - `src/network.hocon` holds the agents' instructions
 - `src/bridge/` is what friends' closets can use
 - `api/` and `lib/` are the owner's calendar

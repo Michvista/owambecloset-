@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a closet of your own</title>
+<meta name="description" content="Make a closet your friends and their assistants can borrow from. Everything stays on your device.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="{{wall}}">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+<script type="module" src="js/start.js"></script>
+</head>
+<body class="starting">
+<header class="top small">
+  <h1>Start a closet of your own</h1>
+  <p>Name it, add your clothes, and take it away as one folder. Nothing leaves this device. <a href="./">Back to {{name}}</a></p>
+</header>
+<main>
+  <form id="closet" novalidate>
+    <h2>Whose closet is it?</h2>
+    <div id="about"></div>
+  </form>
+  <section aria-labelledby="hung-title" class="hung">
+    <h2 id="hung-title">Nothing is hung up yet</h2>
+    <ul id="hung" class="rail"></ul>
+  </section>
+  <form id="piece" novalidate>
+    <div id="photo-field"></div>
+    <div id="words"></div>
+  </form>
+  <section id="take" class="answer" data-source="{{source}}" aria-labelledby="take-title">
+    <h2 id="take-title">Take it away</h2>
+    <p>You get a .zip with your closet file and photos, already checked against the rules the site builds with.</p>
+    <p id="take-status" role="status"></p>
+    <button type="button" id="save">Save my closet</button>
+    <div id="next" hidden></div>
+  </section>
+</main>
+</body>
+</html>

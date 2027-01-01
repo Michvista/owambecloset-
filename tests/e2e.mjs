@@ -2,6 +2,7 @@
 //   npm run e2e                 needs Playwright and its Chromium on this computer
 //   SHOTS=folder npm run e2e    also saves screenshots
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { closetProblems } from "../scripts/build.mjs";
 import { LOCAL_PASSPHRASE, serve } from "../scripts/dev.mjs";
@@ -32,6 +33,16 @@ async function visitor(options = {}) {
   context.on("request", (request) => contacted.push(request.url()));
   context.on("page", (page) => page.on("pageerror", (error) => errors.push(`${page.url()}: ${error.message}`)));
   return context;
+}
+/** Reads a .zip whose files are stored as they are. */
+function unzip(bytes) {
+  const files = {};
+  for (let at = 0; bytes.readUInt32LE(at) === 0x04034b50;) {
+    const size = bytes.readUInt32LE(at + 18), name = bytes.readUInt16LE(at + 26), start = at + 30 + name;
+    files[bytes.toString("utf8", at + 30, start)] = bytes.subarray(start, start + size);
+    at = start + size;
+  }
+  return files;
 }
 const friendsContacted = () => contacted.filter((url) => url.startsWith(bisi.origin) || url.startsWith(zainab.origin));
 const shot = async (page, name, options) => process.env.SHOTS && page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, ...options });
@@ -164,6 +175,40 @@ try {
   assert.ok(await adding.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the form fits a phone");
   await shot(adding, "owner-add", { fullPage: true });
   step("the owner got a new piece ready, and the build accepts it");
+
+  const starting = await ownerContext.newPage();
+  const before = contacted.length;
+  await starting.goto(`${ada.origin}/start.html`);
+  await starting.getByRole("button", { name: "Save my closet" }).click();
+  await starting.getByText("Add your first name.").waitFor();
+  for (const [name, value] of Object.entries({ owner: "Kémi", area: "Surulere", welcome: 'Two things I call "best"' })) await starting.fill(`#${name}`, value);
+  await starting.getByRole("button", { name: "Save my closet" }).click();
+  await starting.getByText("Hang up at least one piece first.").waitFor();
+  await starting.getByRole("radio", { name: "Rose" }).check();
+  for (const [at, kind] of ["gown", "gele", "gele"].entries()) {
+    await starting.setInputFiles("#photo", { name: "IMG.png", mimeType: "image/png", buffer: await starting.screenshot() });
+    await starting.getByAltText("Your photo").waitFor();
+    for (const [name, value] of Object.entries({ name: `Blue ${kind}`, colours: "blue", fits: "one size", measurements: "Length 150cm", fabric: "Lace", care: "Hand wash" })) await starting.fill(`#${name}`, value);
+    await starting.selectOption("#type", kind);
+    await starting.getByRole("button", { name: "Hang it up" }).click();
+    await starting.getByRole("heading", { name: `${at + 1} ${at ? "pieces" : "piece"} hung up` }).waitFor();
+  }
+  await starting.getByRole("button", { name: "Take it down: Blue gele" }).first().click();
+  const [folder] = await Promise.all([starting.waitForEvent("download"), starting.getByRole("button", { name: "Save my closet" }).click()]);
+  assert.equal(folder.suggestedFilename(), "kemi-closet.zip");
+  if (process.env.KEEP_ZIP) await folder.saveAs(process.env.KEEP_ZIP);
+  const files = unzip(await readFile(await folder.path()));
+  assert.deepEqual(Object.keys(files), ["closets/kemi/closet.json", "closets/kemi/img/blue-gown.jpg", "closets/kemi/img/blue-gele-2.jpg"]);
+  const fresh = JSON.parse(files["closets/kemi/closet.json"]);
+  assert.deepEqual(closetProblems(fresh), [], "the build takes the whole closet");
+  assert.deepEqual([fresh.name, fresh.sample, fresh.theme.wall], ["Kémi’s closet", false, "#f3a3bd"]);
+  assert.deepEqual([...files["closets/kemi/img/blue-gown.jpg"].subarray(0, 2)], [0xff, 0xd8]);
+  assert.ok(contacted.slice(before).every((url) => url.startsWith(ada.origin) || url.startsWith("blob:")), "nothing left the device");
+  assert.ok(await starting.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the starter fits a phone");
+  await shot(starting, "start", { fullPage: true });
+  await starting.setViewportSize({ width: 1280, height: 900 });
+  await shot(starting, "start-wide", { fullPage: true });
+  step("somebody new made a closet of two pieces, and the build accepts it");
 
   assert.equal(new URL(answer).origin, ada.origin);
   const answered = await context.newPage();

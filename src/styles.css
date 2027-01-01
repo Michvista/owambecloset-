@@ -155,6 +155,24 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .asked { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .asked .words { padding: clamp(24px, 4vw, 56px) var(--gutter); }
 .owner > section:last-child { padding: 44px var(--gutter) 64px; }
+/* Starting a closet: the colour you pick goes on the page at once. */
+#closet { padding: clamp(36px, 4.4vw, 64px) var(--gutter) 24px; max-width: 980px; }
+#closet h2 { margin-bottom: 22px; }
+.swatches { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.swatches legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.swatches label { display: inline-flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 22px 10px 16px; background: var(--wall); font-weight: 600; cursor: pointer; }
+.swatches label:has(:checked) { box-shadow: inset 0 0 0 3px var(--ink); }
+.swatches input { width: 22px; height: 22px; accent-color: var(--ink); }
+.hung h2 { padding: 28px var(--gutter) 22px; }
+.hung .wall { aspect-ratio: 4 / 5; }
+.hung strong { font: 400 1.5rem/1.1 var(--serif); }
+.hung .label button { justify-self: start; margin-top: 8px; }
+.starting #piece { padding-top: 20px; }
+#take .button, #take button { margin-top: 8px; }
+#take a { color: inherit; }
+#next { margin-top: 28px; }
+#next ol { display: grid; gap: 12px; padding-left: 26px; max-width: 70ch; }
+
 /* The owner's form for a new piece. */
 #piece { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(24px, 5vw, 80px); padding: 40px var(--gutter) 60px; align-items: start; }
 #piece fieldset { border: 0; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
